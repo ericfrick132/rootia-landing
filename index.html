@@ -85,10 +85,13 @@ nav.main a:hover { color: var(--teal); }
 
 /* ---------- Hero ---------- */
 .hero { display: grid; gap: 52px; padding: clamp(36px, 5.6vw, 80px) var(--pad) clamp(48px, 5.4vw, 76px); }
-@media (min-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(40px, 5.4vw, 84px); align-items: start; } }
+@media (min-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(32px, 4.4vw, 72px); align-items: start; }
+  .hero h1 { font-size: clamp(40px, 4.6vw, 74px); }
+}
 h1 {
   margin: 0; font-weight: 700; text-transform: uppercase; text-wrap: balance;
-  font-size: clamp(40px, 5.3vw, 78px); line-height: .96; letter-spacing: -.012em;
+  font-size: clamp(40px, 7.4vw, 74px); line-height: .96; letter-spacing: -.012em;
 }
 .lede { margin: 32px 0 0; max-width: 30em; color: var(--muted); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.55; }
 .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
@@ -123,7 +126,7 @@ h1 {
 @keyframes blink { 50% { opacity: 0; } }
 .mini { margin-top: auto; background: var(--card); padding: 12px 14px; }
 .mini svg { display: block; width: 100%; height: auto; }
-.mini .face { fill: var(--card); stroke: #8d8a83; stroke-width: .5; transition: fill .4s; }
+.mini .face { fill: var(--card); stroke: #77736c; stroke-width: .7; transition: fill .4s; }
 
 /* ---------- Secciones ---------- */
 .sec { padding: clamp(64px, 8vw, 112px) var(--pad); border-top: 1.5px solid var(--frame); }
@@ -140,7 +143,7 @@ h2 { margin: 0; max-width: 19ch; font-weight: 700; text-transform: uppercase; te
 .legend { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
 .legend i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -1px; }
 .legend .r i { background: var(--red); } .legend .b i { background: var(--blue); }
-.scroll { overflow-x: auto; margin-inline: -4px; padding: 4px; }
+.scroll { overflow-x: auto; margin: auto -4px; padding: 4px; }
 svg.odo { display: block; width: 100%; min-width: 560px; height: auto; }
 svg .face { fill: var(--card); stroke: #8d8a83; stroke-width: .9; transition: fill .5s ease, stroke .5s ease; }
 svg .face.r { fill: var(--red); stroke: var(--red); }
@@ -267,7 +270,7 @@ footer p { margin: 18px 0 0; max-width: 46ch; color: var(--muted); font-size: 15
 
 <header class="top" id="top">
   <a class="logo" href="#inicio" aria-label="Rootia, inicio">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.5h22M8.5 15.5V10M12 15.5V6.5M16 15.5V3.5M20 15.5V6.5M23.5 15.5V10M16 15.5V28.5M16 15.5l-5 11M16 15.5l5 11M16 15.5l-9 7M16 15.5l9 7"/></svg>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h20M9 16V6.5M12.5 16V6.5M16 16V6.5M19.5 16V6.5M23 16V6.5M16 16v11M16 16l-4.5 10M16 16l4.5 10M16 16l-8 7M16 16l8 7"/></svg>
     rootia
   </a>
   <nav class="main" aria-label="Secciones">
@@ -425,7 +428,7 @@ footer p { margin: 18px 0 0; max-width: 46ch; color: var(--muted); font-size: 15
     </div>
     <div class="plans" data-r>
       <div class="plan feat">
-        <div class="pn"><h3>Consultorio</h3><span class="flag">El más elegido</span></div>
+        <div class="pn"><h3>Consultorio</h3><span class="flag">Recomendado</span></div>
         <div class="price num">$69.000</div>
         <div class="per">por mes</div>
         <ul>
@@ -491,7 +494,7 @@ footer p { margin: 18px 0 0; max-width: 46ch; color: var(--muted); font-size: 15
 <footer>
   <div>
     <a class="logo" href="#inicio" aria-label="Rootia, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.5h22M8.5 15.5V10M12 15.5V6.5M16 15.5V3.5M20 15.5V6.5M23.5 15.5V10M16 15.5V28.5M16 15.5l-5 11M16 15.5l5 11M16 15.5l-9 7M16 15.5l9 7"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16h20M9 16V6.5M12.5 16V6.5M16 16V6.5M19.5 16V6.5M23 16V6.5M16 16v11M16 16l-4.5 10M16 16l4.5 10M16 16l-8 7M16 16l8 7"/></svg>
       rootia
     </a>
     <p>Software para consultorios odontológicos. Un producto de efcloud, el equipo detrás de GymHero, TurnosPro y PlayCrew. Hecho en Argentina.</p>
