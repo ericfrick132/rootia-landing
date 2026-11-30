@@ -3,313 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rootia · Software para consultorios odontológicos</title>
-<meta name="description" content="Rootia: software para consultorios odontológicos. Dictás la consulta y el odontograma se dibuja solo.">
+<title>Rootia · Todo tu consultorio odontológico en un solo lugar</title>
+<meta name="description" content="Turnos, historias clínicas, obras sociales, cobros y honorarios del equipo en un solo sistema para consultorios odontológicos. Y la historia clínica la completás con la voz. Probalo 14 días gratis, sin tarjeta.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta name="theme-color" content="#0e1b2e">
+<meta name="theme-color" content="#e9e6df">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Rootia">
-<meta property="og:title" content="Rootia · Dictás la consulta. El odontograma se dibuja solo.">
-<meta property="og:description" content="Historia clínica, odontograma, presupuestos y turnos para consultorios odontológicos. Gratis para siempre, sin tarjeta.">
+<meta property="og:title" content="Rootia · Todo tu consultorio, en un solo lugar">
+<meta property="og:description" content="Turnos, historias clínicas, obras sociales, cobros y honorarios. Y la historia clínica la completás con la voz.">
 <meta property="og:image" content="https://ericfrick132.github.io/rootia-landing/img/consultorio.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* Rootia — "lo decís y queda dibujado". El momento fuerte es el odontograma que se pinta al dictar;
-   todo lo demás, en calma. Tinta azul-clínica sobre blanco frío; rojo "a realizar" y azul "existente"
-   son la convención odontológica real, acá usados como el acento de marca. */
+/* Rootia — hoja suiza sobre papel piedra: grotesca en mayúsculas, un solo azul petróleo,
+   cards rectas con filete fino. El rojo y el azul del odontograma son la convención clínica. */
 :root {
-  --paper: #fbfcfe;
-  --ink: #0e1b2e;
-  --muted: #566475;
-  --line: #e0e7ef;
-  --surface: #eef3f9;
-  --surface-2: #e6edf6;
-  --red: #e02b26;      /* a realizar */
-  --red-soft: #fbe3e1;
-  --blue: #2f63f6;     /* existente */
-  --blue-soft: #e2ebfe;
-  --shadow: 18px 30px 60px -32px rgba(14,27,46,.30);
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
-  --ui: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --gx: clamp(20px, 5vw, 76px);
+  --stone: #e9e6df;
+  --card: #f3f1ec;
+  --line: #cfcbc3;
+  --frame: #c3bfb7;
+  --ink: #2b2b2b;
+  --muted: #6b6862;
+  --teal: #1f4b5e;
+  --teal-deep: #163a49;
+  --on-teal: #eef2f3;
+  --rust: #b0512e;
+  --red: #c2412d;     /* a realizar */
+  --blue: #1f5a86;    /* existente */
+  --sans: "Helvetica Neue", Helvetica, Arial, Arimo, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --pad: clamp(20px, 4.6vw, 66px);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0a1320; --ink: #e9f0f8; --muted: #93a4b8; --line: #1d2a3b;
-    --surface: #101d2e; --surface-2: #142338;
-    --red: #ff675c; --red-soft: #2a1715; --blue: #6f97ff; --blue-soft: #15223d;
-    --shadow: 18px 30px 60px -30px rgba(0,0,0,.6); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0a1320; --ink: #e9f0f8; --muted: #93a4b8; --line: #1d2a3b;
-  --surface: #101d2e; --surface-2: #142338;
-  --red: #ff675c; --red-soft: #2a1715; --blue: #6f97ff; --blue-soft: #15223d;
-  --shadow: 18px 30px 60px -30px rgba(0,0,0,.6); color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--ui); font-size: 17px; line-height: 1.55; font-weight: 400;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  margin: 0; background: var(--stone); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
 a { color: inherit; text-decoration: none; }
-img { display: block; width: 100%; height: auto; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
-.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gx); }
-.eq { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.sheet { max-width: 1440px; margin: 0 auto; }
+@media (min-width: 900px) {
+  body { padding: 0 40px; }
+  .sheet { margin: 40px auto; border: 1.5px solid var(--frame); }
+}
+.num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Header ---------- */
-header {
-  position: sticky; top: 0; z-index: 20;
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-  backdrop-filter: saturate(1.1) blur(12px);
-  border-bottom: 1px solid transparent; transition: border-color .3s;
+.top {
+  position: sticky; top: 0; z-index: 20; background: var(--stone);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 26px var(--pad) 22px; border-bottom: 1px solid transparent; transition: border-color .3s, padding .3s;
 }
-header.stuck { border-color: var(--line); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 500; font-size: 23px; letter-spacing: -.02em; }
-.brand .mark { width: 22px; height: 19px; overflow: visible; flex: none; }
-.brand .mark path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
-nav.main { display: none; gap: 30px; font-size: 15.5px; color: var(--muted); }
-nav.main a { position: relative; padding: 4px 0; transition: color .2s; }
-nav.main a:hover { color: var(--ink); }
-nav.main a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -2px; height: 1.5px; background: var(--ink); transition: right .3s; }
-nav.main a:hover::after { right: 0; }
-@media (min-width: 880px) { nav.main { display: flex; } }
+.top.stuck { border-color: var(--line); padding-block: 14px; }
+.logo { display: inline-flex; align-items: center; gap: 13px; font-family: var(--serif); font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+.logo svg { width: 30px; height: 30px; flex: none; }
+.logo svg path { fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: round; }
+nav.main { display: none; gap: clamp(24px, 2.8vw, 42px); font-size: 18px; }
+nav.main a { transition: color .2s; }
+nav.main a:hover { color: var(--teal); }
+@media (min-width: 1040px) { nav.main { display: flex; } }
+
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15.5px;
-  padding: 11px 20px; border-radius: 999px; background: var(--ink); color: var(--paper);
-  border: 1px solid var(--ink); transition: transform .2s, box-shadow .2s, background .2s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 18px; line-height: 1; padding: 20px 28px; cursor: pointer;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  transition: background .2s, color .2s, border-color .2s;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--ink) 70%, transparent); }
-.btn.ghost { background: transparent; color: var(--ink); }
-.btn.ghost:hover { background: var(--surface); }
-.btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn:hover { background: var(--ink); color: var(--card); }
+.btn.dark { background: var(--ink); color: var(--card); }
+.btn.dark:hover { background: #111; border-color: #111; }
+.btn.teal { background: var(--teal); border-color: var(--teal); color: var(--card); }
+.btn.teal:hover { background: var(--teal-deep); border-color: var(--teal-deep); }
+.top .btn { padding: 17px 24px; }
+@media (max-width: 520px) { .top .btn { padding: 13px 16px; font-size: 16px; } .logo { font-size: 26px; } }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: clamp(40px, 7vw, 86px); padding-bottom: clamp(30px, 5vw, 60px); }
-.kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14.5px; margin-bottom: 22px; }
-.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.hero { display: grid; gap: 52px; padding: clamp(36px, 5.6vw, 80px) var(--pad) clamp(48px, 5.4vw, 76px); }
+@media (min-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(40px, 5.4vw, 84px); align-items: start; } }
 h1 {
-  font-family: var(--display); font-weight: 300; font-optical-sizing: auto;
-  font-size: clamp(40px, 7.4vw, 92px); line-height: .98; letter-spacing: -.025em;
-  margin: 0; max-width: 15ch; text-wrap: balance;
+  margin: 0; font-weight: 700; text-transform: uppercase; text-wrap: balance;
+  font-size: clamp(40px, 5.3vw, 78px); line-height: .96; letter-spacing: -.012em;
 }
-h1 em { font-style: italic; font-weight: 400; }
-.sub { margin: 26px 0 0; max-width: 46ch; font-size: clamp(17px, 2vw, 20px); color: var(--muted); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; align-items: center; }
-.hero-cta .fine { font-size: 14px; color: var(--muted); }
+.lede { margin: 32px 0 0; max-width: 30em; color: var(--muted); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.55; }
+.cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
+.fine { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
 
-/* ---------- Demo (odontograma vivo) ---------- */
-.stage { margin-top: clamp(38px, 5vw, 60px); display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1000px) { .stage { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: stretch; } }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
-.chart-card { padding: clamp(18px, 2.4vw, 30px); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; }
-.chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.chart-head .t { font-family: var(--display); font-size: 20px; font-weight: 400; letter-spacing: -.01em; }
-.legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.legend i { width: 11px; height: 11px; border-radius: 3px; }
+/* Bento del hero */
+.bento { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 680px) {
+  .bento { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); }
+  .bento .dict { grid-row: span 2; }
+  .bento .wide { grid-column: 1 / -1; }
+}
+.card { background: var(--card); border: 1px solid var(--line); padding: 28px 26px 20px; }
+.card h3 { margin: 0; font-size: 21px; line-height: 1.15; font-weight: 700; text-transform: uppercase; letter-spacing: .005em; }
+.card .d { margin: 12px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+.rows { margin-top: 16px; }
+.rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.rows b { font-weight: 400; color: var(--teal); white-space: nowrap; }
+.rows b.warn { color: var(--rust); }
+.rows small { color: var(--muted); font-size: 13.5px; }
+
+.dict { background: var(--teal); border-color: var(--teal); color: var(--on-teal); display: flex; flex-direction: column; padding: 28px; min-height: 420px; }
+.dict .meta { display: flex; justify-content: space-between; gap: 14px; font-size: 14.5px; line-height: 1.45; color: color-mix(in srgb, var(--on-teal) 78%, transparent); }
+.dict .live { display: inline-flex; gap: 7px; white-space: nowrap; }
+.dict .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-teal); margin-top: 7px; flex: none; }
+.dict.listening .live i { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+.dict h3 { margin-top: 18px; color: #fff; font-size: 23px; }
+.said { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.48; min-height: 3em; color: #fff; }
+.caret { display: none; width: 2px; height: 1.05em; background: #fff; vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+.dict.listening .caret { display: inline-block; }
+@keyframes blink { 50% { opacity: 0; } }
+.mini { margin-top: auto; background: var(--card); padding: 12px 14px; }
+.mini svg { display: block; width: 100%; height: auto; }
+.mini .face { fill: var(--card); stroke: #8d8a83; stroke-width: .5; transition: fill .4s; }
+
+/* ---------- Secciones ---------- */
+.sec { padding: clamp(64px, 8vw, 112px) var(--pad); border-top: 1.5px solid var(--frame); }
+.kick { margin: 0 0 18px; font-size: 14px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+h2 { margin: 0; max-width: 19ch; font-weight: 700; text-transform: uppercase; text-wrap: balance; font-size: clamp(32px, 3.9vw, 56px); line-height: 1; letter-spacing: -.01em; }
+.sec .lede { max-width: 40em; }
+
+/* Demo del dictado */
+.demo { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
+@media (min-width: 1000px) { .demo { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: stretch; } }
+.chart { background: var(--card); border: 1px solid var(--line); padding: clamp(18px, 2.2vw, 28px); display: flex; flex-direction: column; gap: 18px; }
+.chart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.chart-head h3 { margin: 0; font-size: 19px; font-weight: 700; text-transform: uppercase; }
+.legend { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -1px; }
 .legend .r i { background: var(--red); } .legend .b i { background: var(--blue); }
-.chart-scroll { overflow-x: auto; margin-inline: -4px; padding: 4px; }
-svg.odonto { display: block; width: 100%; min-width: 560px; height: auto; }
-svg.odonto .face { fill: var(--paper); stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: .9; transition: fill .5s ease; }
-svg.odonto .face.r { fill: var(--red); stroke: var(--red); }
-svg.odonto .face.b { fill: var(--blue); stroke: var(--blue); }
-svg.odonto .num { font-family: var(--mono); font-size: 10px; fill: var(--muted); text-anchor: middle; transition: fill .3s; }
-svg.odonto .tooth.hit .num { fill: var(--ink); font-weight: 500; }
-svg.odonto .x { stroke: var(--blue); stroke-width: 2; opacity: 0; transition: opacity .4s; stroke-linecap: round; }
-svg.odonto .tooth.absent .x { opacity: 1; }
-svg.odonto .mid { stroke: var(--line); stroke-width: 1; }
+.scroll { overflow-x: auto; margin-inline: -4px; padding: 4px; }
+svg.odo { display: block; width: 100%; min-width: 560px; height: auto; }
+svg .face { fill: var(--card); stroke: #8d8a83; stroke-width: .9; transition: fill .5s ease, stroke .5s ease; }
+svg .face.r { fill: var(--red); stroke: var(--red); }
+svg .face.b { fill: var(--blue); stroke: var(--blue); }
+svg.odo .n { font-family: var(--sans); font-size: 10px; fill: var(--muted); text-anchor: middle; }
+svg.odo .tooth.hit .n { fill: var(--ink); font-weight: 700; }
+svg .x { stroke: var(--blue); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity .4s; }
+svg .tooth.absent .x { opacity: 1; }
+svg.odo .mid { stroke: var(--line); stroke-width: 1; }
+svg .tooth { transform-box: fill-box; transform-origin: center; }
+svg .tooth.pop { animation: pop .6s cubic-bezier(.2, .7, .2, 1); }
+@keyframes pop { from { transform: scale(1.22); } to { transform: scale(1); } }
 
-.side { display: flex; flex-direction: column; gap: 14px; }
-.transcript { background: var(--ink); color: var(--paper); border-radius: 18px; padding: 18px 20px; min-height: 120px; }
-.transcript .state { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: color-mix(in srgb, var(--paper) 62%, transparent); margin-bottom: 12px; }
+.side { display: flex; flex-direction: column; gap: 10px; }
+.transcript { background: var(--teal); color: var(--on-teal); padding: 22px 24px; min-height: 160px; }
+.state { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: color-mix(in srgb, var(--on-teal) 72%, transparent); }
 .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 13px; }
-.bars i { width: 2.5px; height: 3px; background: color-mix(in srgb, var(--paper) 55%, transparent); border-radius: 2px; display: block; }
-.listening .bars i { background: #ff7b72; animation: bar .9s ease-in-out infinite; }
-.listening .bars i:nth-child(2){animation-delay:.1s}.listening .bars i:nth-child(3){animation-delay:.25s}
-.listening .bars i:nth-child(4){animation-delay:.4s}.listening .bars i:nth-child(5){animation-delay:.15s}
-@keyframes bar { 0%,100%{height:3px} 50%{height:13px} }
-.transcript .spoken { font-family: var(--display); font-size: 20px; line-height: 1.32; font-weight: 300; }
-.caret { display: inline-block; width: 2px; height: 20px; background: var(--paper); vertical-align: -3px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0 } }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
-.chip { font-family: var(--mono); font-size: 11.5px; padding: 4px 9px; border-radius: 7px; background: color-mix(in srgb, var(--paper) 12%, transparent); color: color-mix(in srgb, var(--paper) 86%, transparent); }
-.chip.r { background: color-mix(in srgb, var(--red) 24%, transparent); }
-.chip.b { background: color-mix(in srgb, var(--blue) 30%, transparent); }
+.bars i { width: 2.5px; height: 3px; background: color-mix(in srgb, var(--on-teal) 55%, transparent); display: block; }
+.transcript.listening .bars i { background: #fff; animation: bar .9s ease-in-out infinite; }
+.transcript.listening .bars i:nth-child(2) { animation-delay: .1s; } .transcript.listening .bars i:nth-child(3) { animation-delay: .25s; }
+.transcript.listening .bars i:nth-child(4) { animation-delay: .4s; } .transcript.listening .bars i:nth-child(5) { animation-delay: .15s; }
+@keyframes bar { 0%, 100% { height: 3px; } 50% { height: 13px; } }
+.spoken { margin-top: 12px; font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.4; color: #fff; }
+.spoken .caret { display: inline-block; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.chip { font-size: 12.5px; padding: 5px 9px; letter-spacing: .02em; background: rgba(255, 255, 255, .14); }
+.chip.r { background: color-mix(in srgb, var(--red) 70%, transparent); }
 .phrases { display: flex; flex-direction: column; gap: 8px; }
 .phrase {
-  all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px;
-  padding: 13px 15px; border-radius: 13px; background: var(--paper); border: 1px solid var(--line);
-  font-size: 15px; color: var(--ink); transition: border-color .2s, transform .2s, background .2s;
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  padding: 15px 16px; background: var(--card); border: 1px solid var(--line); font-size: 15.5px; color: var(--ink);
+  transition: border-color .2s, background .2s, color .2s;
 }
-.phrase:hover { border-color: color-mix(in srgb, var(--ink) 35%, transparent); transform: translateX(3px); }
-.phrase .k { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 7px; background: var(--surface-2); font-family: var(--mono); font-size: 11px; color: var(--muted); transition: background .2s, color .2s; }
-.phrase[aria-pressed="true"] { color: var(--muted); background: var(--surface); }
-.phrase[aria-pressed="true"] .k { background: var(--blue); color: #fff; }
-.reset { all: unset; cursor: pointer; align-self: flex-start; font-size: 13.5px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 1px; }
-.reset:hover { color: var(--ink); }
+.phrase:hover { border-color: var(--ink); }
+.phrase:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.phrase .k { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); font-size: 12px; color: var(--muted); transition: background .2s, color .2s, border-color .2s; }
+.phrase[aria-pressed="true"] { color: var(--muted); background: transparent; }
+.phrase[aria-pressed="true"] .k { background: var(--teal); border-color: var(--teal); color: #fff; }
+.reset { all: unset; cursor: pointer; align-self: flex-start; margin-top: 4px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.reset:hover { color: var(--ink); border-color: var(--ink); }
 
-/* ---------- Bandas / secciones ---------- */
-section { padding-block: clamp(70px, 10vw, 130px); }
-.sec-head { max-width: 30ch; margin-bottom: clamp(36px, 5vw, 60px); }
-.sec-head h2 { font-family: var(--display); font-weight: 300; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-.sec-head p { color: var(--muted); margin: 16px 0 0; font-size: 18px; max-width: 42ch; }
-.tag-sec { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; margin-bottom: 14px; }
+/* Grilla de celdas (funciones, datos del dictado) */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 52px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+@media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cell { background: var(--card); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 26px 30px; }
+.cell .n { font-size: 13px; letter-spacing: .08em; color: var(--teal); font-weight: 700; }
+.cell h3 { margin: 14px 0 0; font-size: 19px; line-height: 1.15; font-weight: 700; text-transform: uppercase; }
+.cell p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 
-/* Funciones — filas editoriales con foto alternada */
-.features { display: flex; flex-direction: column; gap: clamp(46px, 7vw, 96px); }
-.feat { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
-@media (min-width: 820px) { .feat { grid-template-columns: 1fr 1fr; gap: min(7vw, 76px); } .feat:nth-child(even) .fmedia { order: 2; } }
-.fmedia { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); box-shadow: var(--shadow); }
-.fmedia img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-.feat:hover .fmedia img { transform: scale(1.04); }
-.feat .fname { font-family: var(--display); font-weight: 300; font-size: clamp(27px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.02em; }
-.feat .fdesc { color: var(--muted); font-size: 17px; max-width: 42ch; margin-top: 14px; }
-.feat .soon { display: inline-block; font-family: var(--mono); font-size: 10.5px; color: var(--blue); background: var(--blue-soft); border-radius: 6px; padding: 2px 7px; margin-left: 10px; vertical-align: 4px; }
-
-/* Banda atmosférica + foto de Nosotros */
-.band { margin-top: clamp(44px, 6vw, 80px); border-radius: 22px; overflow: hidden; aspect-ratio: 21 / 9; box-shadow: var(--shadow); }
-.band img { width: 100%; height: 100%; object-fit: cover; }
-.about-row { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-top: 44px; }
-@media (min-width: 820px) { .about-row { grid-template-columns: 1fr 1.2fr; gap: min(6vw, 64px); } }
-.about-row .m { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow); margin: 0; }
-.about-row .m img { width: 100%; height: 100%; object-fit: cover; }
-
-/* Ficha técnica */
-.spec { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 54px; }
-.spec .row { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 16px 0; border-top: 1px solid var(--line); }
-@media (min-width: 720px) { .spec .row { grid-template-columns: 220px 1fr; gap: 30px; align-items: baseline; } }
-.spec dt { font-size: 15px; color: var(--muted); }
-.spec dd { margin: 0; font-size: 16.5px; }
+/* Equipo */
+.pair { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
+@media (min-width: 900px) { .pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.rows > div.role { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; }
+.role strong { font-weight: 700; }
+.role span { color: var(--muted); }
+@media (max-width: 520px) { .rows > div.role { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 /* Precios */
-.plans { display: grid; grid-template-columns: 1fr; gap: 18px; }
-@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
-.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 26px 26px; display: flex; flex-direction: column; gap: 18px; }
-.plan.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: var(--shadow); }
-.plan .pn { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; }
-.plan .pn .flag { font-size: 12.5px; color: var(--blue); display: inline-flex; align-items: center; gap: 6px; }
-.plan.featured .pn .flag { color: #9fbbff; }
-.plan .pn .flag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.plan .price { font-family: var(--display); font-weight: 300; font-size: clamp(42px, 4.4vw, 60px); line-height: 1; letter-spacing: -.02em; }
-.plan .per { font-size: 13.5px; color: var(--muted); margin-top: -10px; }
-.plan.featured .per { color: color-mix(in srgb, var(--paper) 60%, transparent); }
-.plan ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; font-size: 15.5px; }
-.plan li { display: flex; gap: 10px; align-items: flex-start; }
-.plan li::before { content: ""; width: 16px; height: 16px; flex: none; margin-top: 3px; border-radius: 5px; background: var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2L9.5 3.6' fill='none' stroke='%232f63f6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
-.plan.featured li::before { background-color: rgba(255,255,255,.14); }
-.plan li.off { color: var(--muted); }
-.plan li.off::before { background: var(--surface-2); }
-.plan .go { margin-top: auto; }
-.plan .go .btn { width: 100%; justify-content: center; }
-.plan:not(.featured) .go .btn { background: transparent; color: var(--ink); border-color: var(--line); }
-.plan:not(.featured) .go .btn:hover { border-color: var(--ink); background: transparent; }
-.price-note { margin-top: 22px; font-size: 14px; color: var(--muted); }
+.plans { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
+@media (min-width: 760px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.plan { background: var(--card); border: 1px solid var(--line); padding: 30px 28px 28px; display: flex; flex-direction: column; gap: 18px; }
+.plan.feat { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+.plan .pn { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.plan h3 { margin: 0; font-size: 21px; font-weight: 700; text-transform: uppercase; }
+.plan .flag { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.price { font-size: clamp(40px, 4vw, 54px); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.per { margin-top: -10px; font-size: 14.5px; color: var(--muted); }
+.plan.feat .per { color: color-mix(in srgb, var(--on-teal) 75%, transparent); }
+.plan ul { list-style: none; margin: 0; padding: 0; }
+.plan li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15.5px; }
+.plan.feat li { border-color: rgba(255, 255, 255, .22); }
+.plan li b { font-weight: 400; color: var(--teal); white-space: nowrap; }
+.plan li small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 3px; }
+.plan .go { margin-top: auto; padding-top: 6px; }
+.plan .go .btn { width: 100%; }
+.plan.feat .btn { background: var(--card); border-color: var(--card); color: var(--teal); }
+.plan.feat .btn:hover { background: #fff; border-color: #fff; }
+.plan .foot { margin: auto 0 0; font-size: 14.5px; color: var(--muted); }
+.note { margin: 22px 0 0; font-size: 15px; color: var(--muted); }
 
 /* FAQ */
-.faq { margin-top: 56px; max-width: 760px; }
-.faq details { border-top: 1px solid var(--line); }
-.faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-family: var(--display); font-weight: 400; font-size: clamp(19px,2.2vw,24px); display: flex; justify-content: space-between; gap: 16px; }
+.faq { margin-top: 64px; max-width: 860px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 0; display: flex; justify-content: space-between; gap: 18px; font-size: clamp(17px, 1.7vw, 20px); font-weight: 700; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary .pm { color: var(--muted); transition: transform .3s; font-family: var(--ui); }
-.faq details[open] summary .pm { transform: rotate(45deg); }
-.faq p { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
-
-/* Por qué Rootia: corte de 35, 36 y 37 con la raíz a la vista */
-.rootfig { margin-top: 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); padding: clamp(18px,3vw,40px); overflow-x: auto; }
-.rootfig svg { display: block; width: 100%; min-width: 580px; height: auto; }
-.rootfig .ref { stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: 1; stroke-dasharray: 3 4; }
-.rootfig .tline { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.rootfig .canal { fill: none; stroke: var(--red); stroke-width: 1.1; stroke-linecap: round; }
-.rootfig .dim { stroke: var(--muted); stroke-width: .8; }
-.rootfig .dot { fill: var(--ink); }
-.rootfig text { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
-.rootfig .num { text-anchor: middle; }
-.rootfig .big { font-family: var(--display); font-size: 15px; font-style: italic; fill: var(--ink); }
-.about { margin-top: 44px; max-width: 54ch; font-size: 19px; }
-.about strong { font-weight: 500; }
+.faq summary span { color: var(--teal); transition: transform .3s; font-weight: 400; }
+.faq details[open] summary span { transform: rotate(45deg); }
+.faq p { margin: 0 0 22px; max-width: 62ch; color: var(--muted); }
 
 /* Contacto */
-.contact-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-@media (min-width: 760px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 10px 26px; } }
-.field { display: flex; flex-direction: column; gap: 6px; border-bottom: 1.5px solid var(--line); padding: 14px 0 10px; transition: border-color .25s; }
-.field:focus-within { border-color: var(--ink); }
-.field label { font-size: 13px; color: var(--muted); }
-.field input { all: unset; font-family: var(--display); font-weight: 300; font-size: 23px; color: var(--ink); width: 100%; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; margin-top: 44px; max-width: 980px; }
+@media (min-width: 760px) { .form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.field { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 12px; border-bottom: 1.5px solid var(--line); transition: border-color .25s; }
+.field:focus-within { border-color: var(--teal); }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 13.5px; color: var(--muted); }
+.field input { all: unset; font-size: 22px; color: var(--ink); width: 100%; }
 .field input::placeholder { color: color-mix(in srgb, var(--muted) 55%, transparent); }
-.field.full { grid-column: 1/-1; }
-.send { grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 28px; }
-.send .note { font-size: 13.5px; color: var(--muted); max-width: 40ch; }
-.okmsg { grid-column: 1/-1; margin-top: 14px; font-size: 14.5px; color: var(--ink); }
+.send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 32px; }
+.send .fine { margin: 0; }
+.okmsg { grid-column: 1 / -1; margin: 16px 0 0; font-size: 15px; }
 
 /* Footer */
-footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--line); margin-top: clamp(40px,6vw,80px); }
-.foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; }
-.foot-nav { display: flex; gap: 22px; flex-wrap: wrap; }
-.foot-nav a:hover { color: var(--ink); }
-.giant { font-family: var(--display); font-weight: 300; letter-spacing: -.05em; line-height: .8; font-size: clamp(80px, 20vw, 330px); margin-top: 6vh; color: var(--ink); }
+footer { padding: clamp(48px, 6vw, 80px) var(--pad) 34px; border-top: 1.5px solid var(--frame); display: grid; gap: 34px; }
+@media (min-width: 900px) { footer { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+footer p { margin: 18px 0 0; max-width: 46ch; color: var(--muted); font-size: 15px; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 26px; font-size: 16px; }
+.foot-nav a:hover { color: var(--teal); }
 
-.rise > * { will-change: transform, opacity; }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Entradas al scrollear (solo con JS y sin reducir movimiento) */
+.js [data-r] { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+.js [data-r].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-r] { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
+<div class="sheet">
 
-<header id="hdr">
-  <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Rootia, inicio">
-      <svg class="mark" viewBox="4 6 24 21" aria-hidden="true"><path d="M9 7c-2.5 0-4 2-4 5 0 4 2 6 3 10 .6 2.4 1.2 4 2.4 4s1.6-2 2.2-4.4c.4-1.6 1-2.6 3.4-2.6s3 1 3.4 2.6c.6 2.4 1 4.4 2.2 4.4s1.8-1.6 2.4-4c1-4 3-6 3-10 0-3-1.5-5-4-5-2.3 0-3.6 1.4-7 1.4S11.3 7 9 7Z"></path></svg>
-      Rootia
-    </a>
-    <nav class="main" aria-label="Secciones">
-      <a href="#funciones">Funciones</a>
-      <a href="#precios">Precios</a>
-      <a href="#porque">Por qué Rootia</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn" href="#precios">Probar gratis</a>
-  </div>
+<header class="top" id="top">
+  <a class="logo" href="#inicio" aria-label="Rootia, inicio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.5h22M8.5 15.5V10M12 15.5V6.5M16 15.5V3.5M20 15.5V6.5M23.5 15.5V10M16 15.5V28.5M16 15.5l-5 11M16 15.5l5 11M16 15.5l-9 7M16 15.5l9 7"/></svg>
+    rootia
+  </a>
+  <nav class="main" aria-label="Secciones">
+    <a href="#dictado">Dictado por voz</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#precios">Precios</a>
+    <a href="#equipo">Equipo</a>
+  </nav>
+  <a class="btn dark" href="#contacto">Pedí una demo</a>
 </header>
 
-<!-- ============ HERO + DEMO ============ -->
 <main id="inicio">
-  <div class="wrap hero">
-    <span class="kicker"><span class="dot"></span>Software para consultorios odontológicos</span>
-    <h1 class="rise">Dictás la consulta. El odontograma se <em>dibuja solo</em>.</h1>
-    <p class="sub rise">Decís la pieza, la cara y lo que encontraste; queda marcado en la ficha y firmado con tu matrícula. Sin soltar el instrumental, sin tocar el teclado.</p>
-    <div class="hero-cta rise">
-      <a class="btn blue" href="#precios">Probar gratis</a>
-      <a class="btn ghost" href="#demo">Ver cómo funciona</a>
-      <span class="fine">Gratis para siempre · sin tarjeta</span>
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div>
+      <h1>Todo tu consultorio, en un solo lugar.</h1>
+      <p class="lede">Turnos, historias clínicas, obras sociales, cobros y honorarios del equipo. Sin planillas ni papeles sueltos. Y la historia clínica la completás con la voz.</p>
+      <div class="cta">
+        <a class="btn teal" href="#contacto">Pedí una demo</a>
+        <a class="btn" href="#funciones">Ver funciones</a>
+      </div>
+      <p class="fine">14 días de prueba, sin tarjeta.</p>
     </div>
 
-    <div class="stage" id="demo">
-      <div class="panel chart-card">
+    <div class="bento" aria-label="Así se ve Rootia por dentro, con datos de ejemplo">
+      <div class="card dict" id="heroDict">
+        <div class="meta"><span>Historia clínica · Lucía Fernández</span><span class="live"><i></i><span id="liveText">Escuchando</span></span></div>
+        <h3>Y la historia clínica, la dictás.</h3>
+        <p class="said">«<span id="said">Pieza 16, caries oclusal. Corona en la 26.</span><span class="caret"></span>»</p>
+        <div class="mini"><svg id="mini" viewBox="0 0 246 31" role="img" aria-label="Odontograma: pieza 16 con caries oclusal a realizar y pieza 26 con corona."></svg></div>
+      </div>
+      <div class="card">
+        <h3>Obras sociales</h3>
+        <p class="d">Prestaciones cargadas y liquidaciones al día.</p>
+        <div class="rows">
+          <div><span>OSDE · noviembre</span><b>Presentada</b></div>
+          <div><span>Swiss Medical</span><b>Cobrada</b></div>
+          <div><span>IOMA</span><b class="warn">2 por corregir</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Turnos</h3>
+        <p class="d">La agenda de todos los sillones, con recordatorio al paciente.</p>
+        <div class="rows">
+          <div><span class="num">09:40 · L. Fernández</span><b>Confirmado</b></div>
+        </div>
+      </div>
+      <div class="card wide">
+        <h3>Cobros y honorarios</h3>
+        <p class="d">Lo que entró, lo que falta y cuánto le toca a cada profesional.</p>
+        <div class="rows">
+          <div><span>Dra. Paz</span><b class="num">$ 1.240.000</b></div>
+          <div><span>Dr. Ibarra</span><b class="num">$ 860.000</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DICTADO ============ -->
+  <section id="dictado" class="sec">
+    <div data-r>
+      <p class="kick">Dictado por voz</p>
+      <h2>Decís la pieza y la cara. El odontograma se completa solo.</h2>
+      <p class="lede">Hablás mientras atendés, sin soltar el instrumental. Rootia entiende la notación FDI, marca en rojo lo que hay que hacer y en azul lo que ya está, y la evolución queda firmada con fecha y profesional.</p>
+    </div>
+
+    <div class="demo" id="demo" data-r>
+      <div class="chart">
         <div class="chart-head">
-          <span class="t">Odontograma</span>
+          <h3>Odontograma</h3>
           <span class="legend"><span class="r"><i></i>A realizar</span><span class="b"><i></i>Existente</span></span>
         </div>
-        <div class="chart-scroll">
-          <svg class="odonto" id="odonto" viewBox="0 0 860 300" role="img" aria-label="Odontograma FDI de piezas permanentes, paciente de ejemplo."></svg>
+        <div class="scroll">
+          <svg class="odo" id="odo" viewBox="0 0 860 300" role="img" aria-label="Odontograma FDI de piezas permanentes, paciente de ejemplo."></svg>
         </div>
       </div>
       <div class="side">
         <div class="transcript" id="transcript" aria-live="polite">
           <div class="state"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="stateText">En espera · paciente de ejemplo</span></div>
           <div class="spoken" id="spoken">«16 y 26, restauraciones oclusales, existentes.»</div>
-          <div class="chips" id="chips"><span class="chip b">16 · O · existente</span><span class="chip b">26 · O · existente</span></div>
+          <div class="chips" id="chips"><span class="chip">16 · O · existente</span><span class="chip">26 · O · existente</span></div>
         </div>
         <div class="phrases" role="group" aria-label="Frases para dictar">
           <button class="phrase" type="button" data-i="0" aria-pressed="false"><span class="k">a</span><span>«Pieza 36, caries oclusal, a realizar.»</span></button>
@@ -320,142 +359,129 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
         <button class="reset" type="button" id="reset">Volver a empezar</button>
       </div>
     </div>
-  </div>
+
+    <div class="grid four" data-r>
+      <div class="cell"><div class="n">PC O CELULAR</div><h3>Con el micrófono que tengas</h3><p>El de la computadora, o escaneás un QR y dictás desde el teléfono.</p></div>
+      <div class="cell"><div class="n">FDI</div><h3>Como lo decís</h3><p>Permanentes y temporales, cinco caras por pieza, con el historial de cada marca.</p></div>
+      <div class="cell"><div class="n">PACIENTE</div><h3>Una pantalla para mostrar</h3><p>Le mostrás el odontograma en un monitor aparte mientras le explicás el tratamiento.</p></div>
+      <div class="cell"><div class="n">ADICIONAL</div><h3>Dictado con IA</h3><p>Un motor de transcripción más preciso que el del navegador. Se suma a cualquier plan.</p></div>
+    </div>
+  </section>
 
   <!-- ============ FUNCIONES ============ -->
-  <section id="funciones" class="wrap">
-    <div class="sec-head rise">
-      <div class="tag-sec">Lo que hace</div>
-      <h2>Toda la consulta, desde que habla el profesional.</h2>
-      <p>Historia clínica, odontograma, presupuestos y turnos. Funciona en el navegador de la PC o la tablet; no hay que instalar nada.</p>
+  <section id="funciones" class="sec">
+    <div data-r>
+      <p class="kick">Funciones</p>
+      <h2>Lo que pasa en el consultorio, en un solo sistema.</h2>
+      <p class="lede">Funciona en el navegador de la PC, la notebook o la tablet. No hay que instalar nada.</p>
     </div>
-    <div class="features" id="featList">
-      <div class="feat">
-        <div class="fmedia"><img src="img/espejo.jpg" width="1400" height="1050" loading="lazy" alt="Examen bucal con espejo y explorador."></div>
-        <div class="ftext">
-          <div class="fname">Historia clínica por voz</div>
-          <div class="fdesc">Dictás desde la PC o la tablet del consultorio. Cada evolución queda firmada con fecha y profesional, y no se puede alterar.</div>
-        </div>
-      </div>
-      <div class="feat">
-        <div class="fmedia"><img src="img/radiografia.jpg" width="1400" height="933" loading="lazy" alt="Odontólogo revisando radiografías en un negatoscopio."></div>
-        <div class="ftext">
-          <div class="fname">Odontograma</div>
-          <div class="fdesc">Permanentes y temporales, cinco caras por pieza, con el historial de cada marca y el estado a realizar o existente.</div>
-        </div>
-      </div>
-      <div class="feat">
-        <div class="fmedia"><img src="img/equipo.jpg" width="1100" height="1650" loading="lazy" alt="Dos odontólogos atendiendo a un paciente."></div>
-        <div class="ftext">
-          <div class="fname">Plan y presupuesto <span class="soon">pronto</span></div>
-          <div class="fdesc">Lo que marcás como a realizar arma el plan de tratamiento, y el paciente recibe el presupuesto con los valores de su obra social.</div>
-        </div>
-      </div>
-      <div class="feat">
-        <div class="fmedia"><img src="img/consultorio-2.jpg" width="1400" height="933" loading="lazy" alt="Consultorio con sillón odontológico y lámpara."></div>
-        <div class="ftext">
-          <div class="fname">Turnos y recordatorios <span class="soon">pronto</span></div>
-          <div class="fdesc">Agenda por profesional y sillón. Recordatorios de turno por SMS, para que falten menos pacientes.</div>
-        </div>
-      </div>
+    <div class="grid four" data-r>
+      <div class="cell"><div class="n">01</div><h3>Agenda y turnos</h3><p>Por profesional y por sillón, con sala de espera. El paciente recibe el recordatorio por SMS y confirma respondiendo.</p></div>
+      <div class="cell"><div class="n">02</div><h3>Historia clínica</h3><p>Odontograma, evoluciones firmadas con fecha y profesional, e historia lista para imprimir.</p></div>
+      <div class="cell"><div class="n">03</div><h3>Obras sociales</h3><p>Nomenclador, aranceles por período y liquidaciones. Te avisa qué prestación corregir antes de presentarla.</p></div>
+      <div class="cell"><div class="n">04</div><h3>Presupuestos</h3><p>Lo que marcás a realizar arma el presupuesto, con los valores de cada obra social.</p></div>
+      <div class="cell"><div class="n">05</div><h3>Cobros online</h3><p>Señas, saldos y cuotas por Mercado Pago, directo a tu cuenta. Rootia no cobra comisión.</p></div>
+      <div class="cell"><div class="n">06</div><h3>Caja y honorarios</h3><p>Caja del día, cuenta corriente de cada paciente, producción y lo que le toca a cada profesional.</p></div>
+      <div class="cell"><div class="n">07</div><h3>Ficha médica y consentimientos</h3><p>El paciente completa la ficha desde un link y firma el consentimiento. Las alertas médicas aparecen en la consulta.</p></div>
+      <div class="cell"><div class="n">08</div><h3>Especialidades</h3><p>Periodoncia, ortodoncia, implantes con lote, imágenes, laboratorio, insumos y garantías.</p></div>
     </div>
+  </section>
 
-    <div class="spec">
-      <div class="row"><dt>Notación</dt><dd>FDI (ISO 3950), como se dicta.</dd></div>
-      <div class="row"><dt>Colores</dt><dd>Rojo a realizar, azul existente. La convención clínica de siempre.</dd></div>
-      <div class="row"><dt>Dictado</dt><dd>Con el micrófono del consultorio, dentro de Rootia.</dd></div>
-      <div class="row"><dt>Recordatorios</dt><dd>Por SMS, solo turnos. La historia clínica nunca sale del sistema.</dd></div>
+  <!-- ============ EQUIPO ============ -->
+  <section id="equipo" class="sec">
+    <div data-r>
+      <p class="kick">Equipo</p>
+      <h2>Cada uno entra con su usuario y ve lo que le toca.</h2>
+      <p class="lede">Profesionales, recepción y administración, con permisos por rol que ajustás módulo por módulo. Y a fin de mes, cada profesional sabe cuánto le corresponde.</p>
     </div>
-    <figure class="band"><img src="img/consultorio.jpg" width="2000" height="1333" loading="lazy" alt="Consultorio odontológico blanco con sillón, unidad y monitor."></figure>
+    <div class="pair" data-r>
+      <div class="card">
+        <h3>Usuarios y permisos</h3>
+        <p class="d">Tres roles de fábrica. Podés cambiar qué ve, edita o borra cada uno.</p>
+        <div class="rows">
+          <div class="role"><strong>Administración</strong><span>Todo, incluidos usuarios, aranceles y configuración.</span></div>
+          <div class="role"><strong>Profesional</strong><span>Agenda, historia clínica, presupuestos, especialidades y sus honorarios.</span></div>
+          <div class="role"><strong>Recepción</strong><span>Agenda, pacientes, caja y obras sociales. La historia clínica, solo para leer.</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Honorarios · noviembre</h3>
+        <p class="d">Calculados sobre lo que atendió cada uno.</p>
+        <div class="rows">
+          <div><span>Dra. Paz <small>· 38 prestaciones</small></span><b class="num">$ 1.240.000</b></div>
+          <div><span>Dr. Ibarra <small>· 26 prestaciones</small></span><b class="num">$ 860.000</b></div>
+          <div><span>Od. Sosa <small>· 14 prestaciones</small></span><b class="num">$ 455.000</b></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ PRECIOS ============ -->
-  <section id="precios" class="wrap">
-    <div class="sec-head rise">
-      <div class="tag-sec">Precios</div>
-      <h2>Por mes, en pesos. Sin contrato.</h2>
-      <p>Empezás gratis y cambiás de plan o das de baja cuando quieras.</p>
+  <section id="precios" class="sec">
+    <div data-r>
+      <p class="kick">Precios</p>
+      <h2>Probalo 14 días gratis. Sin tarjeta.</h2>
+      <p class="lede">Después elegís el plan. Precios por mes, en pesos, sin contrato.</p>
     </div>
-    <div class="plans">
-      <div class="plan">
-        <div class="pn"><span>Gratis</span></div>
-        <div class="price">$0</div>
-        <div class="per">para siempre</div>
-        <ul>
-          <li>1 profesional</li>
-          <li>Odontograma e historia clínica</li>
-          <li>Agenda de turnos</li>
-          <li class="off">Dictado por voz</li>
-        </ul>
-        <div class="go"><a class="btn" href="#contacto">Crear cuenta</a></div>
-      </div>
-      <div class="plan featured">
-        <div class="pn"><span>Profesional</span><span class="flag">El más elegido</span></div>
-        <div class="price">$45.000</div>
+    <div class="plans" data-r>
+      <div class="plan feat">
+        <div class="pn"><h3>Consultorio</h3><span class="flag">El más elegido</span></div>
+        <div class="price num">$69.000</div>
         <div class="per">por mes</div>
         <ul>
-          <li>1 profesional</li>
+          <li>Hasta 3 profesionales</li>
+          <li>Todas las funciones</li>
           <li>Dictado por voz</li>
-          <li>Plan de tratamiento y presupuesto</li>
-          <li>Recordatorios por SMS</li>
+          <li>100 SMS por mes</li>
         </ul>
-        <div class="go"><a class="btn blue" href="#contacto">Probar sin tarjeta</a></div>
+        <div class="go"><a class="btn" href="#contacto">Quiero probarlo</a></div>
       </div>
       <div class="plan">
-        <div class="pn"><span>Consultorio</span></div>
-        <div class="price">$90.000</div>
+        <div class="pn"><h3>Clínica</h3></div>
+        <div class="price num">$129.000</div>
         <div class="per">por mes</div>
         <ul>
-          <li>Hasta 5 profesionales</li>
-          <li>Todo lo de Profesional</li>
-          <li>Agenda por sillón</li>
-          <li>Permisos para asistentes</li>
+          <li>Profesionales ilimitados</li>
+          <li>Todas las funciones</li>
+          <li>Dictado por voz</li>
+          <li>300 SMS por mes</li>
         </ul>
         <div class="go"><a class="btn" href="#contacto">Hablar con nosotros</a></div>
       </div>
+      <div class="plan">
+        <div class="pn"><h3>Adicionales</h3></div>
+        <ul>
+          <li><span>Dictado con IA<small>Transcripción más precisa.</small></span><b class="num">$35.000</b></li>
+          <li><span>Detección de transferencias<small>Reconoce las transferencias a tu Mercado Pago y las asigna al paciente.</small></span><b class="num">$20.000</b></li>
+          <li><span>500 SMS más<small>Para recordatorios y avisos.</small></span><b class="num">$15.000</b></li>
+        </ul>
+        <p class="foot">Por mes, sobre cualquier plan.</p>
+      </div>
     </div>
+    <p class="note">Los cobros online por Mercado Pago no tienen comisión de Rootia.</p>
 
-    <div class="faq">
-      <details><summary>¿Tengo que instalar algo?<span class="pm">+</span></summary><p>No. Rootia funciona en el navegador de la PC o la tablet del consultorio.</p></details>
-      <details><summary>¿Dónde quedan los datos de mis pacientes?<span class="pm">+</span></summary><p>En Rootia, con acceso solo para tu equipo. Lo único que sale son los recordatorios de turno por SMS; la historia clínica nunca sale del sistema.</p></details>
-      <details><summary>¿Puedo cambiar de plan?<span class="pm">+</span></summary><p>Sí, cuando quieras. El cambio se aplica desde el mes siguiente.</p></details>
-    </div>
-  </section>
-
-  <!-- ============ POR QUÉ ROOTIA ============ -->
-  <section id="porque" class="wrap">
-    <div class="sec-head rise">
-      <div class="tag-sec">El nombre</div>
-      <h2>Por qué Rootia.</h2>
-      <p>Por la raíz (root, en inglés): la parte de la pieza que no se ve y sostiene todo lo demás. Eso queremos ser para tu consultorio.</p>
-    </div>
-    <div class="rootfig" aria-hidden="true">
-      <svg viewBox="0 0 1000 350" id="rootSvg">
-        <line class="ref" id="gumLine" x1="170" x2="640"></line>
-        <g id="rootTeeth"></g>
-        <g id="rootLabels"></g>
-      </svg>
-    </div>
-    <div class="about-row rise">
-      <figure class="m"><img src="img/instrumental.jpg" width="1000" height="1500" loading="lazy" alt="Mano con guante sosteniendo instrumental odontológico."></figure>
-      <p class="about"><strong>Rootia es un producto de efcloud</strong>, el equipo detrás de GymHero, TurnosPro y PlayCrew. Hacemos software para negocios argentinos, en Argentina.</p>
+    <div class="faq" data-r>
+      <details><summary>¿Tengo que instalar algo?<span>+</span></summary><p>No. Rootia funciona en el navegador de la PC, la notebook o la tablet del consultorio.</p></details>
+      <details><summary>¿Qué pasa cuando terminan los 14 días?<span>+</span></summary><p>Elegís un plan para seguir. Si no lo hacés, tus pacientes, turnos e historias clínicas quedan guardados hasta que vuelvas.</p></details>
+      <details><summary>¿Dónde quedan los datos de mis pacientes?<span>+</span></summary><p>En Rootia, con acceso solo para tu equipo y según los permisos de cada uno. Lo único que sale son los recordatorios de turno por SMS.</p></details>
+      <details><summary>¿Puedo cobrarles a los pacientes con Mercado Pago?<span>+</span></summary><p>Sí. Conectás tu cuenta y la plata va directo a vos, sin comisión de Rootia.</p></details>
     </div>
   </section>
 
   <!-- ============ CONTACTO ============ -->
-  <section id="contacto" class="wrap">
-    <div class="sec-head rise">
-      <div class="tag-sec">Contacto</div>
+  <section id="contacto" class="sec">
+    <div data-r>
+      <p class="kick">Contacto</p>
       <h2>Pedí una demo.</h2>
-      <p>Dejanos tus datos y te escribimos por WhatsApp para coordinar.</p>
+      <p class="lede">Dejanos tus datos y te escribimos por WhatsApp para mostrarte Rootia con tu consultorio.</p>
     </div>
-    <form class="contact-grid" id="join" novalidate>
+    <form class="form" id="join" novalidate data-r>
       <div class="field"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" placeholder="Dra. Laura Méndez" required></div>
       <div class="field"><label for="f-consultorio">Consultorio</label><input id="f-consultorio" name="consultorio" autocomplete="organization" placeholder="Consultorio Méndez" required></div>
-      <div class="field full"><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+54 9 341 000 0000" required></div>
+      <div class="field full"><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+54 9 341 000 0000" required></div>
       <div class="send">
-        <button class="btn blue" type="submit">Pedir demo</button>
-        <span class="note">Te escribimos una sola vez para coordinar.</span>
+        <button class="btn teal" type="submit">Pedir demo</button>
+        <p class="fine">Te escribimos una sola vez para coordinar.</p>
       </div>
       <p class="okmsg" id="ok" hidden></p>
     </form>
@@ -463,79 +489,103 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <span>Rootia: software para consultorios odontológicos. Un producto de efcloud, Argentina.</span>
-      <nav class="foot-nav" aria-label="Pie">
-        <a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#porque">Por qué Rootia</a><a href="#contacto">Contacto</a>
-      </nav>
-    </div>
-    <div class="giant" aria-hidden="true">Rootia</div>
-    <p style="color:var(--muted);font-size:12.5px;margin:18px 0 0">Fotografías: Kari Bjorn, Katarzyna Zygnerska, Jonathan Borba y Caroline LM, vía Unsplash.</p>
+  <div>
+    <a class="logo" href="#inicio" aria-label="Rootia, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.5h22M8.5 15.5V10M12 15.5V6.5M16 15.5V3.5M20 15.5V6.5M23.5 15.5V10M16 15.5V28.5M16 15.5l-5 11M16 15.5l5 11M16 15.5l-9 7M16 15.5l9 7"/></svg>
+      rootia
+    </a>
+    <p>Software para consultorios odontológicos. Un producto de efcloud, el equipo detrás de GymHero, TurnosPro y PlayCrew. Hecho en Argentina.</p>
   </div>
+  <nav class="foot-nav" aria-label="Pie">
+    <a href="#dictado">Dictado por voz</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a>
+  </nav>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</div>
+
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const motion = !!window.gsap && !reduce;
   const NS = 'http://www.w3.org/2000/svg';
   const el = (t, a = {}, p) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+  const wait = (ms) => new Promise(r => setTimeout(r, reduce ? 0 : ms));
 
-  /* ---------- Odontograma ---------- */
-  const svg = document.getElementById('odonto');
-  const S = 40, I = 16, GAP = 10, X0 = 20;
-  const rows = [
-    { y: 34, q: [[18,17,16,15,14,13,12,11], [21,22,23,24,25,26,27,28]], upper: true },
-    { y: 200, q: [[48,47,46,45,44,43,42,41], [31,32,33,34,35,36,37,38]], upper: false }
-  ];
-  const teeth = {};
-  el('line', { class: 'mid', x1: 430, y1: 6, x2: 430, y2: 294 }, svg);
-  el('line', { class: 'mid', x1: 10, y1: 150, x2: 850, y2: 150 }, svg);
-  rows.forEach(row => row.q.forEach((list, side) => list.forEach((n, i) => {
-    const x = side === 0 ? X0 + i * (S + GAP) : 445 + i * (S + GAP);
-    const y = row.y, a = (S - I) / 2, g = el('g', { class: 'tooth' }, svg);
-    const P = (pts) => pts.map(p => p.join(',')).join(' ');
-    const top = P([[x,y],[x+S,y],[x+S-a,y+a],[x+a,y+a]]);
-    const bot = P([[x,y+S],[x+S,y+S],[x+S-a,y+S-a],[x+a,y+S-a]]);
-    const lef = P([[x,y],[x+a,y+a],[x+a,y+S-a],[x,y+S]]);
-    const rig = P([[x+S,y],[x+S-a,y+a],[x+S-a,y+S-a],[x+S,y+S]]);
-    const quad = Math.floor(n / 10);
-    const map = { V: row.upper ? top : bot, LP: row.upper ? bot : top, M: (quad === 1 || quad === 4) ? rig : lef, D: (quad === 1 || quad === 4) ? lef : rig };
-    const faces = {};
-    for (const k in map) faces[k] = el('polygon', { class: 'face', points: map[k] }, g);
-    faces.O = el('rect', { class: 'face', x: x + a, y: y + a, width: I, height: I, rx: 1.5 }, g);
-    el('line', { class: 'x', x1: x - 3, y1: y - 3, x2: x + S + 3, y2: y + S + 3 }, g);
-    el('line', { class: 'x', x1: x + S + 3, y1: y - 3, x2: x - 3, y2: y + S + 3 }, g);
-    el('text', { class: 'num', x: x + S / 2, y: row.upper ? y + S + 18 : y - 9 }, g).textContent = n;
-    teeth[n] = { g, faces };
-  })));
+  /* ---------- Odontograma FDI: cinco caras por pieza ---------- */
+  function odontogram(svg, { S, I, GAP, X0, XR, Y, nums }) {
+    const teeth = {};
+    const rows = [
+      { y: Y[0], q: [[18,17,16,15,14,13,12,11], [21,22,23,24,25,26,27,28]], upper: true },
+      { y: Y[1], q: [[48,47,46,45,44,43,42,41], [31,32,33,34,35,36,37,38]], upper: false }
+    ];
+    rows.forEach(row => row.q.forEach((list, side) => list.forEach((n, i) => {
+      const x = (side === 0 ? X0 : XR) + i * (S + GAP), y = row.y, a = (S - I) / 2;
+      const g = el('g', { class: 'tooth' }, svg);
+      const P = (pts) => pts.map(p => p.join(',')).join(' ');
+      const top = P([[x,y],[x+S,y],[x+S-a,y+a],[x+a,y+a]]);
+      const bot = P([[x,y+S],[x+S,y+S],[x+S-a,y+S-a],[x+a,y+S-a]]);
+      const lef = P([[x,y],[x+a,y+a],[x+a,y+S-a],[x,y+S]]);
+      const rig = P([[x+S,y],[x+S-a,y+a],[x+S-a,y+S-a],[x+S,y+S]]);
+      const quad = Math.floor(n / 10);
+      const map = { V: row.upper ? top : bot, LP: row.upper ? bot : top, M: (quad === 1 || quad === 4) ? rig : lef, D: (quad === 1 || quad === 4) ? lef : rig };
+      const faces = {};
+      for (const k in map) faces[k] = el('polygon', { class: 'face', points: map[k] }, g);
+      faces.O = el('rect', { class: 'face', x: x + a, y: y + a, width: I, height: I }, g);
+      el('line', { class: 'x', x1: x - 3, y1: y - 3, x2: x + S + 3, y2: y + S + 3 }, g);
+      el('line', { class: 'x', x1: x + S + 3, y1: y - 3, x2: x - 3, y2: y + S + 3 }, g);
+      if (nums) el('text', { class: 'n', x: x + S / 2, y: row.upper ? y + S + 18 : y - 9 }, g).textContent = n;
+      teeth[n] = { g, faces };
+    })));
+    return {
+      mark(n, faces, cls, pop) {
+        const t = teeth[n]; t.g.classList.add('hit');
+        if (faces === 'absent') t.g.classList.add('absent');
+        else (faces === 'all' ? Object.keys(t.faces) : faces).forEach(f => t.faces[f].classList.add(cls));
+        if (pop && !reduce) { t.g.classList.remove('pop'); void t.g.getBBox(); t.g.classList.add('pop'); }
+      },
+      clear() { Object.values(teeth).forEach(t => { t.g.classList.remove('hit', 'absent', 'pop'); Object.values(t.faces).forEach(f => f.classList.remove('r', 'b')); }); }
+    };
+  }
 
-  const mark = (n, faces, cls) => {
-    const t = teeth[n]; t.g.classList.add('hit');
-    if (faces === 'absent') { t.g.classList.add('absent'); return; }
-    faces.forEach(f => t.faces[f].classList.add(cls));
-  };
-  const SAMPLE = () => { mark(16, ['O'], 'b'); mark(26, ['O'], 'b'); };
-  const clearAll = () => Object.values(teeth).forEach(t => { t.g.classList.remove('hit', 'absent'); Object.values(t.faces).forEach(f => f.classList.remove('r', 'b')); });
+  /* ---------- Hero: la historia clínica que se dicta sola ---------- */
+  const mini = odontogram(document.getElementById('mini'), { S: 12, I: 5, GAP: 3, X0: 1, XR: 128, Y: [1, 18], nums: false });
+  const heroDict = document.getElementById('heroDict'), said = document.getElementById('said'), liveText = document.getElementById('liveText');
+  const PH = said.textContent, CUT = PH.indexOf('.') + 1;
+  const heroFinal = () => { mini.clear(); said.textContent = PH; mini.mark(16, ['O'], 'r'); mini.mark(26, 'all', 'b'); liveText.textContent = 'Guardado'; heroDict.classList.remove('listening'); };
+  heroFinal();
+  if (!reduce) (async () => {
+    await wait(1200);
+    for (;;) {
+      mini.clear(); said.textContent = ''; liveText.textContent = 'Escuchando'; heroDict.classList.add('listening');
+      await wait(700);
+      for (let i = 0; i < PH.length; i++) {
+        said.textContent += PH[i];
+        if (i + 1 === CUT) mini.mark(16, ['O'], 'r', true);
+        await wait(PH[i] === ' ' ? 30 : 52);
+      }
+      mini.mark(26, 'all', 'b', true);
+      heroDict.classList.remove('listening'); liveText.textContent = 'Guardado';
+      await wait(4600);
+    }
+  })();
+
+  /* ---------- Demo: dictado frase por frase ---------- */
+  const odo = document.getElementById('odo');
+  el('line', { class: 'mid', x1: 430, y1: 6, x2: 430, y2: 294 }, odo);
+  el('line', { class: 'mid', x1: 10, y1: 150, x2: 850, y2: 150 }, odo);
+  const big = odontogram(odo, { S: 40, I: 16, GAP: 10, X0: 20, XR: 445, Y: [34, 200], nums: true });
+  const SAMPLE = () => { big.mark(16, ['O'], 'b'); big.mark(26, ['O'], 'b'); };
   SAMPLE();
-
   const PHRASES = [
     { text: 'Pieza 36, caries oclusal, a realizar.', ops: [[36, ['O'], 'r']], chips: [['36 · O · a realizar', 'r']] },
-    { text: '46, resina mesial y oclusal, existente.', ops: [[46, ['M', 'O'], 'b']], chips: [['46 · M O · existente', 'b']] },
+    { text: '46, resina mesial y oclusal, existente.', ops: [[46, ['M', 'O'], 'b']], chips: [['46 · M O · existente', '']] },
     { text: 'Once, fractura incisal, a realizar.', ops: [[11, ['O'], 'r']], chips: [['11 · I · a realizar', 'r']] },
-    { text: 'Pieza 18 ausente.', ops: [[18, 'absent']], chips: [['18 · ausente', 'b']] }
+    { text: 'Pieza 18 ausente.', ops: [[18, 'absent']], chips: [['18 · ausente', '']] }
   ];
   const transcript = document.getElementById('transcript'), spoken = document.getElementById('spoken');
   const chips = document.getElementById('chips'), stateText = document.getElementById('stateText');
   const buttons = [...document.querySelectorAll('.phrase')];
   const SAMPLE_SPOKEN = spoken.textContent, SAMPLE_CHIPS = chips.innerHTML;
   let busy = Promise.resolve(), firstRun = true, autoDone = false;
-  const wait = (ms) => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-
   const dictate = (i) => busy = busy.then(async () => {
     if (buttons[i].getAttribute('aria-pressed') === 'true') return;
     const p = PHRASES[i];
@@ -547,74 +597,30 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
     caret.remove(); spoken.append('»');
     transcript.classList.remove('listening'); stateText.textContent = 'Entendido · marcado en el odontograma';
     p.chips.forEach(([t, c]) => { const s = document.createElement('span'); s.className = 'chip ' + c; s.textContent = t; chips.prepend(s); });
-    p.ops.forEach(o => mark(...o));
-    if (motion) p.ops.forEach(([n]) => gsap.fromTo(teeth[n].g, { scale: 1.2, transformOrigin: '50% 50%' }, { scale: 1, duration: .6, ease: 'expo.out' }));
+    p.ops.forEach(([n, f, c]) => big.mark(n, f, c, true));
     buttons[i].setAttribute('aria-pressed', 'true');
     await wait(260);
   });
   buttons.forEach(b => b.addEventListener('click', () => dictate(+b.dataset.i)));
   document.getElementById('reset').addEventListener('click', () => busy = busy.then(() => {
-    clearAll(); SAMPLE(); buttons.forEach(b => b.setAttribute('aria-pressed', 'false')); firstRun = true;
+    big.clear(); SAMPLE(); buttons.forEach(b => b.setAttribute('aria-pressed', 'false')); firstRun = true;
     spoken.textContent = SAMPLE_SPOKEN; chips.innerHTML = SAMPLE_CHIPS; stateText.textContent = 'En espera · paciente de ejemplo';
   }));
 
-  /* ---------- La raíz: corte sagital de 35, 36 y 37 ---------- */
-  const rt = document.getElementById('rootTeeth'), rl = document.getElementById('rootLabels');
-  const Y0 = 40, CH = 88, RL = 150, LY = Y0 + CH;   // borde oclusal, alto de corona, largo de raíz, cuello
-  const f = (n) => +n.toFixed(1);
-  const molar = (c, h) => [
-    `M${f(c-h*.82)} ${LY}`,
-    `C${f(c-h*1.02)} ${f(LY-CH*.35)} ${f(c-h)} ${f(Y0+CH*.1)} ${f(c-h*.55)} ${Y0}`,
-    `C${f(c-h*.3)} ${Y0-2} ${f(c-h*.15)} ${f(Y0+CH*.18)} ${c} ${f(Y0+CH*.18)}`,
-    `C${f(c+h*.15)} ${f(Y0+CH*.18)} ${f(c+h*.3)} ${Y0-2} ${f(c+h*.55)} ${Y0}`,
-    `C${f(c+h)} ${f(Y0+CH*.1)} ${f(c+h*1.02)} ${f(LY-CH*.35)} ${f(c+h*.82)} ${LY}`,
-    `C${f(c+h*.85)} ${f(LY+RL*.5)} ${f(c+h*.7)} ${f(LY+RL*.95)} ${f(c+h*.5)} ${LY+RL}`,
-    `C${f(c+h*.35)} ${f(LY+RL*1.02)} ${f(c+h*.3)} ${f(LY+RL*.6)} ${f(c+h*.12)} ${f(LY+RL*.3)}`,
-    `C${f(c+h*.05)} ${f(LY+RL*.2)} ${f(c-h*.05)} ${f(LY+RL*.2)} ${f(c-h*.12)} ${f(LY+RL*.3)}`,
-    `C${f(c-h*.3)} ${f(LY+RL*.6)} ${f(c-h*.35)} ${f(LY+RL*1.02)} ${f(c-h*.5)} ${LY+RL}`,
-    `C${f(c-h*.7)} ${f(LY+RL*.95)} ${f(c-h*.85)} ${f(LY+RL*.5)} ${f(c-h*.82)} ${LY}Z`
-  ].join(' ');
-  const premolar = (c, h) => [
-    `M${f(c-h*.8)} ${LY}`,
-    `C${f(c-h*1.02)} ${f(LY-CH*.35)} ${f(c-h)} ${f(Y0+CH*.22)} ${f(c-h*.3)} ${f(Y0+CH*.04)}`,
-    `C${f(c-h*.1)} ${Y0-3} ${f(c+h*.1)} ${Y0-3} ${f(c+h*.3)} ${f(Y0+CH*.04)}`,
-    `C${f(c+h)} ${f(Y0+CH*.22)} ${f(c+h*1.02)} ${f(LY-CH*.35)} ${f(c+h*.8)} ${LY}`,
-    `C${f(c+h*.7)} ${f(LY+RL*.55)} ${f(c+h*.28)} ${f(LY+RL*1.03)} ${c} ${f(LY+RL*1.03)}`,
-    `C${f(c-h*.28)} ${f(LY+RL*1.03)} ${f(c-h*.7)} ${f(LY+RL*.55)} ${f(c-h*.8)} ${LY}Z`
-  ].join(' ');
-  // Conductos: cámara pulpar y un conducto por raíz, en rojo como el trazo "a realizar".
-  const canalsMolar = (c, h) => [
-    `M${f(c-h*.4)} ${f(Y0+CH*.78)} Q${c} ${f(Y0+CH*.42)} ${f(c+h*.4)} ${f(Y0+CH*.78)}`,
-    `M${f(c-h*.4)} ${f(Y0+CH*.78)} C${f(c-h*.48)} ${f(LY+RL*.35)} ${f(c-h*.52)} ${f(LY+RL*.7)} ${f(c-h*.5)} ${LY+RL-8}`,
-    `M${f(c+h*.4)} ${f(Y0+CH*.78)} C${f(c+h*.48)} ${f(LY+RL*.35)} ${f(c+h*.52)} ${f(LY+RL*.7)} ${f(c+h*.5)} ${LY+RL-8}`
-  ];
-  const canalsPremolar = (c) => [`M${c} ${f(Y0+CH*.45)} L${c} ${LY+RL-6}`];
-  const TEETH = [
-    { n: '35', c: 258, h: 50, out: premolar, canals: canalsPremolar },
-    { n: '36', c: 386, h: 74, out: molar, canals: canalsMolar },
-    { n: '37', c: 532, h: 68, out: molar, canals: canalsMolar }
-  ];
-  const gum = document.getElementById('gumLine'); gum.setAttribute('y1', LY - 4); gum.setAttribute('y2', LY - 4);
-  TEETH.forEach(t => {
-    el('path', { class: 'tline', d: t.out(t.c, t.h) }, rt);
-    t.canals(t.c, t.h).forEach(d => el('path', { class: 'canal', d }, rt));
-    el('text', { class: 'num', x: t.c, y: LY + RL + 30 }, rl).textContent = t.n;
-  });
-  // Rótulos a la derecha, con guías desde el 37.
-  const last = TEETH[2], LX = 640;
-  [
-    ['corona', last.c + last.h * .9, Y0 + CH * .35],
-    ['margen gingival', null, LY - 4],
-    ['raíz', last.c + last.h * .76, LY + RL * .45],
-    ['conducto', last.c + last.h * .5, LY + RL * .62],
-    ['ápice', last.c + last.h * .5, LY + RL]
-  ].forEach(([label, x, y]) => {
-    if (x !== null) { el('line', { class: 'dim', x1: f(x + 4), y1: f(y), x2: LX, y2: f(y) }, rl); el('circle', { class: 'dot', cx: f(x), cy: f(y), r: 2 }, rl); }
-    el('text', { x: LX + 12, y: f(y + 3.5) }, rl).textContent = label;
-  });
-  el('text', { class: 'big', x: 170, y: 336 }, rl).textContent = 'Corte sagital, arcada inferior. Piezas 35, 36 y 37.';
+  /* ---------- Entradas al scrollear y primer dictado automático ---------- */
+  const reveal = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); reveal.unobserve(e.target);
+    if (e.target.id === 'demo' && !autoDone && !reduce) { autoDone = true; setTimeout(() => dictate(0), 700); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-r]').forEach(n => reveal.observe(n));
 
-  /* ---------- Formulario (vista previa) ---------- */
+  /* ---------- Header: filete al scrollear ---------- */
+  const top = document.getElementById('top');
+  const onScroll = () => top.classList.toggle('stuck', scrollY > 10);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Formulario (vista previa: todavía no está conectado) ---------- */
   const form = document.getElementById('join'), ok = document.getElementById('ok');
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -623,72 +629,6 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
     if (missing.length) { ok.textContent = 'Falta completar: ' + missing.map(i => i.previousElementSibling.textContent.toLowerCase()).join(', ') + '.'; missing[0].focus(); return; }
     ok.textContent = 'Vista previa: el formulario todavía no está conectado, así que no se envió nada.';
   });
-
-  /* ---------- Header: borde al scrollear ---------- */
-  const hdr = document.getElementById('hdr');
-  const onScroll = () => hdr.classList.toggle('stuck', window.scrollY > 10);
-  onScroll(); addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---------- Movimiento ---------- */
-  let lenis = null;
-  if (motion) {
-    gsap.registerPlugin(ScrollTrigger);
-    if (window.Lenis) {
-      lenis = new Lenis({ lerp: 0.1 });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(t => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    }
-    // navegación suave
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const id = a.getAttribute('href'); if (id.length < 2) return;
-      const t = document.querySelector(id); if (!t) return;
-      e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: -70 }) : t.scrollIntoView({ behavior: 'smooth' });
-    }));
-
-    // Entrada del héroe: titular palabra por palabra + panel, y auto-dictado del primer caso.
-    const h1 = document.querySelector('h1');
-    h1.setAttribute('aria-label', h1.textContent);
-    const frag = document.createDocumentFragment();
-    const rebuild = (node, into) => [...node.childNodes].forEach(c => {
-      if (c.nodeType === 3) c.data.split(/(\s+)/).forEach(w => {
-        if (!w) return; if (/^\s+$/.test(w)) { into.append(w); return; }
-        const s = document.createElement('span'); s.className = 'w'; s.style.display = 'inline-block'; s.setAttribute('aria-hidden','true'); s.textContent = w; into.append(s);
-      });
-      else { const clone = c.cloneNode(false); clone.setAttribute('aria-hidden','true'); into.append(clone); rebuild(c, clone); }
-    });
-    rebuild(h1, frag); h1.textContent = ''; h1.append(frag);
-
-    gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .from('h1 .w', { yPercent: 115, opacity: 0, duration: 1.1, stagger: .04 }, .1)
-      .from('.hero .sub', { y: 18, opacity: 0, duration: .9 }, '-=.7')
-      .from('.hero-cta', { y: 16, opacity: 0, duration: .8 }, '-=.6')
-      .from('.stage', { y: 40, opacity: 0, duration: 1.1 }, '-=.6');
-
-    ScrollTrigger.create({ trigger: '#demo', start: 'top 72%', once: true, onEnter: () => { if (!autoDone) { autoDone = true; setTimeout(() => dictate(0), 500); } } });
-
-    // Encabezados de sección: una subida sobria (solo el bloque de título).
-    document.querySelectorAll('.rise').forEach(r => {
-      gsap.from(r, { y: 28, opacity: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: r, start: 'top 85%', once: true } });
-    });
-
-    // Filas de funciones: aparecen escalonadas.
-    gsap.from('.feat', { y: 22, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '#featList', start: 'top 80%', once: true } });
-
-    // Precios.
-    gsap.from('.plan', { y: 24, opacity: 0, duration: .85, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true } });
-
-    // La raíz: los contornos se dibujan al entrar y después aparecen conductos y rótulos.
-    const outlines = [...rt.querySelectorAll('.tline')];
-    outlines.forEach(p => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); });
-    gsap.timeline({ scrollTrigger: { trigger: '#rootSvg', start: 'top 78%', once: true } })
-      .to(outlines, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: .18 })
-      .from('#rootTeeth .canal', { opacity: 0, duration: .5, stagger: .05 }, '-=.6')
-      .from('#rootLabels > *', { opacity: 0, duration: .4, stagger: .03 }, '-=.4');
-
-    addEventListener('load', () => ScrollTrigger.refresh());
-    document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }
 })();
 </script>
 </body>
