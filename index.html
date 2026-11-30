@@ -3,13 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spee</title>
-<meta name="description" content="Spee: software para consultorios odontológicos. Dictás la consulta y el odontograma se dibuja solo.">
+<title>Rootia · Software para consultorios odontológicos</title>
+<meta name="description" content="Rootia: software para consultorios odontológicos. Dictás la consulta y el odontograma se dibuja solo.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0e1b2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Rootia">
+<meta property="og:title" content="Rootia · Dictás la consulta. El odontograma se dibuja solo.">
+<meta property="og:description" content="Historia clínica, odontograma, presupuestos y turnos para consultorios odontológicos. Gratis para siempre, sin tarjeta.">
+<meta property="og:image" content="https://ericfrick132.github.io/rootia-landing/img/consultorio.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-/* Spee — "lo decís y queda dibujado". El momento fuerte es el odontograma que se pinta al dictar;
+/* Rootia — "lo decís y queda dibujado". El momento fuerte es el odontograma que se pinta al dictar;
    todo lo demás, en calma. Tinta azul-clínica sobre blanco frío; rojo "a realizar" y azul "existente"
    son la convención odontológica real, acá usados como el acento de marca. */
 :root {
@@ -68,8 +77,8 @@ header {
 header.stuck { border-color: var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 500; font-size: 23px; letter-spacing: -.02em; }
-.brand .arc { width: 26px; height: 15px; overflow: visible; }
-.brand .arc path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; }
+.brand .mark { width: 22px; height: 19px; overflow: visible; flex: none; }
+.brand .mark path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 nav.main { display: none; gap: 30px; font-size: 15.5px; color: var(--muted); }
 nav.main a { position: relative; padding: 4px 0; transition: color .2s; }
 nav.main a:hover { color: var(--ink); }
@@ -218,15 +227,17 @@ section { padding-block: clamp(70px, 10vw, 130px); }
 .faq details[open] summary .pm { transform: rotate(45deg); }
 .faq p { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
 
-/* Por qué Spee */
-.curve { margin-top: 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); padding: clamp(18px,3vw,40px); overflow-x: auto; }
-.curve svg { display: block; width: 100%; min-width: 580px; height: auto; }
-.curve .ref { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
-.curve .occ { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; }
-.curve .cusp { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
-.curve .dim { stroke: var(--muted); stroke-width: .8; }
-.curve text { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
-.curve .big { font-family: var(--display); font-size: 15px; font-style: italic; fill: var(--ink); }
+/* Por qué Rootia: corte de 35, 36 y 37 con la raíz a la vista */
+.rootfig { margin-top: 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); padding: clamp(18px,3vw,40px); overflow-x: auto; }
+.rootfig svg { display: block; width: 100%; min-width: 580px; height: auto; }
+.rootfig .ref { stroke: color-mix(in srgb, var(--ink) 28%, transparent); stroke-width: 1; stroke-dasharray: 3 4; }
+.rootfig .tline { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.rootfig .canal { fill: none; stroke: var(--red); stroke-width: 1.1; stroke-linecap: round; }
+.rootfig .dim { stroke: var(--muted); stroke-width: .8; }
+.rootfig .dot { fill: var(--ink); }
+.rootfig text { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
+.rootfig .num { text-anchor: middle; }
+.rootfig .big { font-family: var(--display); font-size: 15px; font-style: italic; fill: var(--ink); }
 .about { margin-top: 44px; max-width: 54ch; font-size: 19px; }
 .about strong { font-weight: 500; }
 
@@ -248,8 +259,7 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
 .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; }
 .foot-nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .foot-nav a:hover { color: var(--ink); }
-.giant { font-family: var(--display); font-weight: 300; letter-spacing: -.05em; line-height: .8; font-size: clamp(90px, 26vw, 420px); margin-top: 6vh; color: var(--ink); }
-.giant .arc2 { display: inline-block; }
+.giant { font-family: var(--display); font-weight: 300; letter-spacing: -.05em; line-height: .8; font-size: clamp(80px, 20vw, 330px); margin-top: 6vh; color: var(--ink); }
 
 .rise > * { will-change: transform, opacity; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -259,14 +269,14 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
 
 <header id="hdr">
   <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Spee, inicio">
-      <svg class="arc" viewBox="0 0 26 15" aria-hidden="true"><path d="M1 4 C 8 4, 11 13, 17 13 S 25 5, 25 2"></path></svg>
-      Spee
+    <a class="brand" href="#inicio" aria-label="Rootia, inicio">
+      <svg class="mark" viewBox="4 6 24 21" aria-hidden="true"><path d="M9 7c-2.5 0-4 2-4 5 0 4 2 6 3 10 .6 2.4 1.2 4 2.4 4s1.6-2 2.2-4.4c.4-1.6 1-2.6 3.4-2.6s3 1 3.4 2.6c.6 2.4 1 4.4 2.2 4.4s1.8-1.6 2.4-4c1-4 3-6 3-10 0-3-1.5-5-4-5-2.3 0-3.6 1.4-7 1.4S11.3 7 9 7Z"></path></svg>
+      Rootia
     </a>
     <nav class="main" aria-label="Secciones">
       <a href="#funciones">Funciones</a>
       <a href="#precios">Precios</a>
-      <a href="#porque">Por qué Spee</a>
+      <a href="#porque">Por qué Rootia</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn" href="#precios">Probar gratis</a>
@@ -353,7 +363,7 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
     <div class="spec">
       <div class="row"><dt>Notación</dt><dd>FDI (ISO 3950), como se dicta.</dd></div>
       <div class="row"><dt>Colores</dt><dd>Rojo a realizar, azul existente. La convención clínica de siempre.</dd></div>
-      <div class="row"><dt>Dictado</dt><dd>Con el micrófono del consultorio, dentro de Spee.</dd></div>
+      <div class="row"><dt>Dictado</dt><dd>Con el micrófono del consultorio, dentro de Rootia.</dd></div>
       <div class="row"><dt>Recordatorios</dt><dd>Por SMS, solo turnos. La historia clínica nunca sale del sistema.</dd></div>
     </div>
     <figure class="band"><img src="img/consultorio.jpg" width="2000" height="1333" loading="lazy" alt="Consultorio odontológico blanco con sillón, unidad y monitor."></figure>
@@ -406,35 +416,29 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
     </div>
 
     <div class="faq">
-      <details><summary>¿Tengo que instalar algo?<span class="pm">+</span></summary><p>No. Spee funciona en el navegador de la PC o la tablet del consultorio.</p></details>
-      <details><summary>¿Dónde quedan los datos de mis pacientes?<span class="pm">+</span></summary><p>En Spee, con acceso solo para tu equipo. Lo único que sale son los recordatorios de turno por SMS; la historia clínica nunca sale del sistema.</p></details>
+      <details><summary>¿Tengo que instalar algo?<span class="pm">+</span></summary><p>No. Rootia funciona en el navegador de la PC o la tablet del consultorio.</p></details>
+      <details><summary>¿Dónde quedan los datos de mis pacientes?<span class="pm">+</span></summary><p>En Rootia, con acceso solo para tu equipo. Lo único que sale son los recordatorios de turno por SMS; la historia clínica nunca sale del sistema.</p></details>
       <details><summary>¿Puedo cambiar de plan?<span class="pm">+</span></summary><p>Sí, cuando quieras. El cambio se aplica desde el mes siguiente.</p></details>
     </div>
   </section>
 
-  <!-- ============ POR QUÉ SPEE ============ -->
+  <!-- ============ POR QUÉ ROOTIA ============ -->
   <section id="porque" class="wrap">
     <div class="sec-head rise">
       <div class="tag-sec">El nombre</div>
-      <h2>Por qué Spee.</h2>
-      <p>Por la curva de Spee: la que forman las cúspides de premolares y molares vistas de perfil. La describió Ferdinand Graf von Spee en 1890.</p>
+      <h2>Por qué Rootia.</h2>
+      <p>Por la raíz (root, en inglés): la parte de la pieza que no se ve y sostiene todo lo demás. Eso queremos ser para tu consultorio.</p>
     </div>
-    <div class="curve" aria-hidden="true">
-      <svg viewBox="0 0 1000 260" id="curveSvg">
-        <line class="ref" x1="40" y1="70" x2="960" y2="70"></line>
-        <path class="occ" id="occPath" d="M70 70 C 260 70, 380 168, 560 168 S 840 110, 950 64"></path>
-        <g id="cusps"></g>
-        <line class="dim" x1="560" y1="70" x2="560" y2="168"></line>
-        <line class="dim" x1="552" y1="70" x2="568" y2="70"></line>
-        <line class="dim" x1="552" y1="168" x2="568" y2="168"></line>
-        <text x="576" y="124">profundidad de la curva</text>
-        <text x="40" y="58">plano de referencia</text>
-        <text class="big" x="70" y="232">Sección sagital, arcada inferior. Canino a segundo molar.</text>
+    <div class="rootfig" aria-hidden="true">
+      <svg viewBox="0 0 1000 350" id="rootSvg">
+        <line class="ref" id="gumLine" x1="170" x2="640"></line>
+        <g id="rootTeeth"></g>
+        <g id="rootLabels"></g>
       </svg>
     </div>
     <div class="about-row rise">
       <figure class="m"><img src="img/instrumental.jpg" width="1000" height="1500" loading="lazy" alt="Mano con guante sosteniendo instrumental odontológico."></figure>
-      <p class="about"><strong>Spee es un producto de efcloud</strong>, el equipo detrás de GymHero, TurnosPro y PlayCrew. Hacemos software para negocios argentinos, en Argentina.</p>
+      <p class="about"><strong>Rootia es un producto de efcloud</strong>, el equipo detrás de GymHero, TurnosPro y PlayCrew. Hacemos software para negocios argentinos, en Argentina.</p>
     </div>
   </section>
 
@@ -461,12 +465,12 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
 <footer>
   <div class="wrap">
     <div class="foot-top">
-      <span>Spee — software para consultorios odontológicos. Un producto de efcloud, Argentina.</span>
+      <span>Rootia: software para consultorios odontológicos. Un producto de efcloud, Argentina.</span>
       <nav class="foot-nav" aria-label="Pie">
-        <a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#porque">Por qué Spee</a><a href="#contacto">Contacto</a>
+        <a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#porque">Por qué Rootia</a><a href="#contacto">Contacto</a>
       </nav>
     </div>
-    <div class="giant" aria-hidden="true">Spee</div>
+    <div class="giant" aria-hidden="true">Rootia</div>
     <p style="color:var(--muted);font-size:12.5px;margin:18px 0 0">Fotografías: Kari Bjorn, Katarzyna Zygnerska, Jonathan Borba y Caroline LM, vía Unsplash.</p>
   </div>
 </footer>
@@ -554,15 +558,61 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
     spoken.textContent = SAMPLE_SPOKEN; chips.innerHTML = SAMPLE_CHIPS; stateText.textContent = 'En espera · paciente de ejemplo';
   }));
 
-  /* ---------- Curva de Spee ---------- */
-  const occ = document.getElementById('occPath'), cg = document.getElementById('cusps');
-  const OL = occ.getTotalLength();
-  ['33', '34', '35', '36', '37'].forEach((lab, k) => {
-    const pt = occ.getPointAtLength(OL * [0.12, 0.3, 0.46, 0.64, 0.84][k]);
-    el('circle', { class: 'cusp', cx: pt.x, cy: pt.y, r: 5 }, cg);
-    el('line', { class: 'dim', x1: pt.x, y1: pt.y + 9, x2: pt.x, y2: pt.y + 26 }, cg);
-    el('text', { x: pt.x - 7, y: pt.y + 40 }, cg).textContent = lab;
+  /* ---------- La raíz: corte sagital de 35, 36 y 37 ---------- */
+  const rt = document.getElementById('rootTeeth'), rl = document.getElementById('rootLabels');
+  const Y0 = 40, CH = 88, RL = 150, LY = Y0 + CH;   // borde oclusal, alto de corona, largo de raíz, cuello
+  const f = (n) => +n.toFixed(1);
+  const molar = (c, h) => [
+    `M${f(c-h*.82)} ${LY}`,
+    `C${f(c-h*1.02)} ${f(LY-CH*.35)} ${f(c-h)} ${f(Y0+CH*.1)} ${f(c-h*.55)} ${Y0}`,
+    `C${f(c-h*.3)} ${Y0-2} ${f(c-h*.15)} ${f(Y0+CH*.18)} ${c} ${f(Y0+CH*.18)}`,
+    `C${f(c+h*.15)} ${f(Y0+CH*.18)} ${f(c+h*.3)} ${Y0-2} ${f(c+h*.55)} ${Y0}`,
+    `C${f(c+h)} ${f(Y0+CH*.1)} ${f(c+h*1.02)} ${f(LY-CH*.35)} ${f(c+h*.82)} ${LY}`,
+    `C${f(c+h*.85)} ${f(LY+RL*.5)} ${f(c+h*.7)} ${f(LY+RL*.95)} ${f(c+h*.5)} ${LY+RL}`,
+    `C${f(c+h*.35)} ${f(LY+RL*1.02)} ${f(c+h*.3)} ${f(LY+RL*.6)} ${f(c+h*.12)} ${f(LY+RL*.3)}`,
+    `C${f(c+h*.05)} ${f(LY+RL*.2)} ${f(c-h*.05)} ${f(LY+RL*.2)} ${f(c-h*.12)} ${f(LY+RL*.3)}`,
+    `C${f(c-h*.3)} ${f(LY+RL*.6)} ${f(c-h*.35)} ${f(LY+RL*1.02)} ${f(c-h*.5)} ${LY+RL}`,
+    `C${f(c-h*.7)} ${f(LY+RL*.95)} ${f(c-h*.85)} ${f(LY+RL*.5)} ${f(c-h*.82)} ${LY}Z`
+  ].join(' ');
+  const premolar = (c, h) => [
+    `M${f(c-h*.8)} ${LY}`,
+    `C${f(c-h*1.02)} ${f(LY-CH*.35)} ${f(c-h)} ${f(Y0+CH*.22)} ${f(c-h*.3)} ${f(Y0+CH*.04)}`,
+    `C${f(c-h*.1)} ${Y0-3} ${f(c+h*.1)} ${Y0-3} ${f(c+h*.3)} ${f(Y0+CH*.04)}`,
+    `C${f(c+h)} ${f(Y0+CH*.22)} ${f(c+h*1.02)} ${f(LY-CH*.35)} ${f(c+h*.8)} ${LY}`,
+    `C${f(c+h*.7)} ${f(LY+RL*.55)} ${f(c+h*.28)} ${f(LY+RL*1.03)} ${c} ${f(LY+RL*1.03)}`,
+    `C${f(c-h*.28)} ${f(LY+RL*1.03)} ${f(c-h*.7)} ${f(LY+RL*.55)} ${f(c-h*.8)} ${LY}Z`
+  ].join(' ');
+  // Conductos: cámara pulpar y un conducto por raíz, en rojo como el trazo "a realizar".
+  const canalsMolar = (c, h) => [
+    `M${f(c-h*.4)} ${f(Y0+CH*.78)} Q${c} ${f(Y0+CH*.42)} ${f(c+h*.4)} ${f(Y0+CH*.78)}`,
+    `M${f(c-h*.4)} ${f(Y0+CH*.78)} C${f(c-h*.48)} ${f(LY+RL*.35)} ${f(c-h*.52)} ${f(LY+RL*.7)} ${f(c-h*.5)} ${LY+RL-8}`,
+    `M${f(c+h*.4)} ${f(Y0+CH*.78)} C${f(c+h*.48)} ${f(LY+RL*.35)} ${f(c+h*.52)} ${f(LY+RL*.7)} ${f(c+h*.5)} ${LY+RL-8}`
+  ];
+  const canalsPremolar = (c) => [`M${c} ${f(Y0+CH*.45)} L${c} ${LY+RL-6}`];
+  const TEETH = [
+    { n: '35', c: 258, h: 50, out: premolar, canals: canalsPremolar },
+    { n: '36', c: 386, h: 74, out: molar, canals: canalsMolar },
+    { n: '37', c: 532, h: 68, out: molar, canals: canalsMolar }
+  ];
+  const gum = document.getElementById('gumLine'); gum.setAttribute('y1', LY - 4); gum.setAttribute('y2', LY - 4);
+  TEETH.forEach(t => {
+    el('path', { class: 'tline', d: t.out(t.c, t.h) }, rt);
+    t.canals(t.c, t.h).forEach(d => el('path', { class: 'canal', d }, rt));
+    el('text', { class: 'num', x: t.c, y: LY + RL + 30 }, rl).textContent = t.n;
   });
+  // Rótulos a la derecha, con guías desde el 37.
+  const last = TEETH[2], LX = 640;
+  [
+    ['corona', last.c + last.h * .9, Y0 + CH * .35],
+    ['margen gingival', null, LY - 4],
+    ['raíz', last.c + last.h * .76, LY + RL * .45],
+    ['conducto', last.c + last.h * .5, LY + RL * .62],
+    ['ápice', last.c + last.h * .5, LY + RL]
+  ].forEach(([label, x, y]) => {
+    if (x !== null) { el('line', { class: 'dim', x1: f(x + 4), y1: f(y), x2: LX, y2: f(y) }, rl); el('circle', { class: 'dot', cx: f(x), cy: f(y), r: 2 }, rl); }
+    el('text', { x: LX + 12, y: f(y + 3.5) }, rl).textContent = label;
+  });
+  el('text', { class: 'big', x: 170, y: 336 }, rl).textContent = 'Corte sagital, arcada inferior. Piezas 35, 36 y 37.';
 
   /* ---------- Formulario (vista previa) ---------- */
   const form = document.getElementById('join'), ok = document.getElementById('ok');
@@ -628,11 +678,13 @@ footer { padding-block: clamp(50px,8vw,90px) 30px; border-top: 1px solid var(--l
     // Precios.
     gsap.from('.plan', { y: 24, opacity: 0, duration: .85, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true } });
 
-    // Curva de Spee: se dibuja al entrar.
-    gsap.set(occ, { strokeDasharray: OL, strokeDashoffset: OL });
-    gsap.timeline({ scrollTrigger: { trigger: '#curveSvg', start: 'top 78%', once: true } })
-      .to(occ, { strokeDashoffset: 0, duration: 2, ease: 'power2.inOut' })
-      .from('#cusps > *', { opacity: 0, duration: .4, stagger: .05 }, '-=.9');
+    // La raíz: los contornos se dibujan al entrar y después aparecen conductos y rótulos.
+    const outlines = [...rt.querySelectorAll('.tline')];
+    outlines.forEach(p => { const L = p.getTotalLength(); gsap.set(p, { strokeDasharray: L, strokeDashoffset: L }); });
+    gsap.timeline({ scrollTrigger: { trigger: '#rootSvg', start: 'top 78%', once: true } })
+      .to(outlines, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: .18 })
+      .from('#rootTeeth .canal', { opacity: 0, duration: .5, stagger: .05 }, '-=.6')
+      .from('#rootLabels > *', { opacity: 0, duration: .4, stagger: .03 }, '-=.4');
 
     addEventListener('load', () => ScrollTrigger.refresh());
     document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
