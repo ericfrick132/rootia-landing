@@ -110,8 +110,8 @@ h1 em { font-style: italic; font-weight: 400; }
 .hero-cta .fine { font-size: 14px; color: var(--muted); }
 
 /* ---------- Demo (odontograma vivo) ---------- */
-.stage { margin-top: clamp(38px, 5vw, 60px); display: grid; gap: 20px; grid-template-columns: 1fr; }
-@media (min-width: 1000px) { .stage { grid-template-columns: 1.55fr 1fr; align-items: stretch; } }
+.stage { margin-top: clamp(38px, 5vw, 60px); display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .stage { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: stretch; } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
 .chart-card { padding: clamp(18px, 2.4vw, 30px); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; }
 .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
