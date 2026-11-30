@@ -74,6 +74,10 @@ nav.main { display: none; gap: clamp(24px, 2.8vw, 40px); font-size: 18px; }
 nav.main a { opacity: .95; transition: opacity .2s, color .2s; }
 nav.main a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 @media (min-width: 1040px) { nav.main { display: flex; } }
+.acts { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 30px); }
+.login { font-size: 18px; white-space: nowrap; }
+.login:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+@media (max-width: 520px) { .login { font-size: 15.5px; } .acts { gap: 14px; } }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -313,7 +317,10 @@ footer .credit { font-size: 13px; }
     <a href="#precios">Precios</a>
     <a href="#equipo">Equipo</a>
   </nav>
-  <a class="btn dark" href="#contacto">Pedí una demo</a>
+  <div class="acts">
+    <a class="login" href="https://app.rootia.com.ar/">Ingresar</a>
+    <a class="btn dark" href="#contacto">Pedí una demo</a>
+  </div>
 </header>
 
 <main id="inicio">
@@ -558,7 +565,7 @@ footer .credit { font-size: 13px; }
     <p class="credit">Foto: SHVETS production, vía Pexels.</p>
   </div>
   <nav class="foot-nav" aria-label="Pie">
-    <a href="#dictado">Dictado por voz</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a>
+    <a href="#dictado">Dictado por voz</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a><a href="https://app.rootia.com.ar/">Ingresar</a>
   </nav>
 </footer>
 
