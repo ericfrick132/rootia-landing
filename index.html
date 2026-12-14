@@ -224,6 +224,17 @@ svg .tooth.pop { animation: pop .6s cubic-bezier(.2, .7, .2, 1); }
 .cell p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 .cell:target { outline: 2px solid var(--teal); outline-offset: -2px; }
 
+/* Obras sociales: pared de logos. Los que la entidad publica en blanco van sobre tinta. */
+.obras { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+@media (min-width: 680px) { .obras { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .obras { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.obras li { display: grid; place-items: center; height: clamp(84px, 9vw, 118px); padding: 14px clamp(12px, 1.8vw, 28px); background: #fff; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.obras li.inv { background: var(--ink); }
+.obras img { display: block; width: 100%; height: 100%; max-width: 150px; max-height: 52px; object-fit: contain; }
+.rows > div:has(.os) { align-items: center; }
+.rows .os { display: inline-flex; align-items: center; gap: 10px; }
+.rows .os img { width: 46px; height: 22px; padding: 3px 4px; box-sizing: border-box; object-fit: contain; background: #fff; border: 1px solid var(--line); flex: none; }
+
 /* Equipo */
 .pair { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
 @media (min-width: 900px) { .pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
@@ -314,6 +325,7 @@ footer .credit { font-size: 13px; }
   <nav class="main" aria-label="Secciones">
     <a href="#dictado">Dictado por voz</a>
     <a href="#funciones">Funciones</a>
+    <a href="#obras">Obras sociales</a>
     <a href="#precios">Precios</a>
     <a href="#equipo">Equipo</a>
   </nav>
@@ -335,7 +347,7 @@ footer .credit { font-size: 13px; }
     <nav class="strip" aria-label="Qué incluye">
       <a href="#f-agenda">Turnos</a>
       <a href="#f-historia">Historia clínica</a>
-      <a href="#f-obras">Obras sociales</a>
+      <a href="#obras">Obras sociales</a>
       <a href="#f-caja">Cobros y sueldos</a>
       <a href="#dictado">Dictado por voz</a>
     </nav>
@@ -366,9 +378,9 @@ footer .credit { font-size: 13px; }
           <h3>Obras sociales</h3>
           <p class="d">Prestaciones cargadas y liquidaciones al día.</p>
           <div class="rows">
-            <div><span>OSDE · noviembre</span><b>Presentada</b></div>
-            <div><span>Swiss Medical</span><b>Cobrada</b></div>
-            <div><span>IOMA</span><b class="warn">2 por corregir</b></div>
+            <div><span class="os"><img src="img/obras/osde.webp" alt="">OSDE</span><b>Presentada</b></div>
+            <div><span class="os"><img src="img/obras/swiss-medical.svg" alt="">Swiss Medical</span><b>Cobrada</b></div>
+            <div><span class="os"><img src="img/obras/galeno.webp" alt="">Galeno</span><b class="warn">2 por corregir</b></div>
           </div>
         </div>
         <div class="card">
@@ -451,6 +463,42 @@ footer .credit { font-size: 13px; }
     </div>
   </section>
 
+  <!-- ============ OBRAS SOCIALES ============ -->
+  <section id="obras" class="sec">
+    <div data-r>
+      <p class="kick">Obras sociales</p>
+      <h2>Más de 50 obras sociales y prepagas, ya cargadas.</h2>
+      <p class="lede">Entrás y están: nacionales, provinciales y prepagas. Cargás tu convenio y tus aranceles, y Rootia te avisa qué corregir antes de presentar. Si falta una, la agregás vos.</p>
+    </div>
+    <ul class="obras" data-r>
+      <li><img src="img/obras/osde.webp" alt="OSDE" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/swiss-medical.svg" alt="Swiss Medical" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/galeno.webp" alt="Galeno" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/pami.svg" alt="PAMI" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/medife.svg" alt="Medifé" loading="lazy" decoding="async"></li>
+      <li class="inv"><img src="img/obras/sancor-salud.svg" alt="Sancor Salud" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/osecac.webp" alt="OSECAC" loading="lazy" decoding="async"></li>
+      <li class="inv"><img src="img/obras/prevencion-salud.svg" alt="Prevención Salud" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/federada.svg" alt="Federada Salud" loading="lazy" decoding="async"></li>
+      <li class="inv"><img src="img/obras/avalian.webp" alt="Avalian" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/jerarquicos.svg" alt="Jerárquicos Salud" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/hospital-italiano.svg" alt="Hospital Italiano" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/apross.webp" alt="APROSS" loading="lazy" decoding="async"></li>
+      <li class="inv"><img src="img/obras/iapos.webp" alt="IAPOS" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/osep-mendoza.svg" alt="OSEP Mendoza" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/oser.webp" alt="OSER" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/obsba.webp" alt="ObSBA" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/ips-salta.webp" alt="IPS Salta" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/osdepym.svg" alt="OSDEPYM" loading="lazy" decoding="async"></li>
+      <li class="inv"><img src="img/obras/osprera.webp" alt="OSPRERA" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/osuthgra.webp" alt="OSUTHGRA" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/construir-salud.svg" alt="Construir Salud" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/ospe.svg" alt="OSPE" loading="lazy" decoding="async"></li>
+      <li><img src="img/obras/ips-misiones.svg" alt="IPS Misiones" loading="lazy" decoding="async"></li>
+    </ul>
+    <p class="note">Los logos son marcas de sus titulares y se muestran solo para identificar cada cobertura. Rootia no tiene relación comercial con estas entidades.</p>
+  </section>
+
   <!-- ============ EQUIPO ============ -->
   <section id="equipo" class="sec">
     <div data-r>
@@ -526,6 +574,7 @@ footer .credit { font-size: 13px; }
 
     <div class="faq" data-r>
       <details><summary>¿Tengo que instalar algo?<span>+</span></summary><p>No. Rootia funciona en el navegador de la PC, la notebook o la tablet del consultorio.</p></details>
+      <details><summary>Ya uso otro sistema. ¿Puedo traer mis pacientes?<span>+</span></summary><p>Sí. Subís el Excel o CSV de tu sistema anterior y ves qué pasa con cada paciente antes de cargarlo: datos personales, contacto y cobertura.</p></details>
       <details><summary>¿Qué pasa cuando terminan los 14 días?<span>+</span></summary><p>Elegís un plan para seguir. Si no lo hacés, tus pacientes, turnos e historias clínicas quedan guardados hasta que vuelvas.</p></details>
       <details><summary>¿Dónde quedan los datos de mis pacientes?<span>+</span></summary><p>En Rootia, con acceso solo para tu equipo y según los permisos de cada uno. Lo único que sale son los recordatorios de turno por SMS.</p></details>
       <details><summary>¿Puedo cobrarles a los pacientes con Mercado Pago?<span>+</span></summary><p>Sí. Conectás tu cuenta y la plata va directo a vos, sin comisión de Rootia.</p></details>
