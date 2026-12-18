@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rootia · Todo tu consultorio odontológico en un solo lugar</title>
-<meta name="description" content="Turnos, historias clínicas, obras sociales, cobros y honorarios del equipo en un solo sistema para consultorios odontológicos. Y la historia clínica la completás con la voz. Probalo 14 días gratis, sin tarjeta.">
+<meta name="description" content="Turnos, historias clínicas, obras sociales, cobros y honorarios del equipo en un solo sistema para consultorios odontológicos. Y la historia clínica la completás con la voz. Anotate en la lista de espera y te avisamos apenas abra.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#3a3a3a">
 <meta property="og:type" content="website">
@@ -288,6 +288,8 @@ svg .tooth.pop { animation: pop .6s cubic-bezier(.2, .7, .2, 1); }
 .send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 32px; }
 .send .fine { margin: 0; }
 .okmsg { grid-column: 1 / -1; margin: 16px 0 0; font-size: 15px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.send .btn[disabled] { opacity: .55; pointer-events: none; }
 
 /* Footer */
 footer { padding: clamp(48px, 6vw, 80px) var(--pad) 34px; border-top: 1.5px solid var(--frame); display: grid; gap: 34px; }
@@ -330,8 +332,7 @@ footer .credit { font-size: 13px; }
     <a href="#equipo">Equipo</a>
   </nav>
   <div class="acts">
-    <a class="login" href="https://app.rootia.com.ar/">Ingresar</a>
-    <a class="btn dark" href="#contacto">Pedí una demo</a>
+    <a class="btn dark" href="#contacto">Lista de espera</a>
   </div>
 </header>
 
@@ -342,7 +343,7 @@ footer .credit { font-size: 13px; }
     <div class="hero-in">
       <h1 id="hero-title"><span class="l">Todo tu consultorio,</span> <span class="l">en un solo lugar.</span></h1>
       <p class="sub">Y la historia clínica, la dictás.</p>
-      <a class="btn light" href="#contacto">Pedí una demo</a>
+      <a class="btn light" href="#contacto">Anotate en la lista de espera</a>
     </div>
     <nav class="strip" aria-label="Qué incluye">
       <a href="#f-agenda">Turnos</a>
@@ -361,10 +362,10 @@ footer .credit { font-size: 13px; }
         <h2>Turnos, historias, obras sociales y cobros. En una sola pantalla.</h2>
         <p class="lede">Sin planillas ni papeles sueltos: lo que pasa en el consultorio queda en un solo lugar, y la historia clínica la completás con la voz.</p>
         <div class="cta">
-          <a class="btn teal" href="#contacto">Pedí una demo</a>
+          <a class="btn teal" href="#contacto">Anotate en la lista de espera</a>
           <a class="btn" href="#funciones">Ver funciones</a>
         </div>
-        <p class="fine">14 días de prueba, sin tarjeta.</p>
+        <p class="fine">Todavía no abrimos. Te avisamos apenas esté listo.</p>
       </div>
 
       <div class="bento" data-r aria-label="Así se ve Rootia por dentro, con datos de ejemplo">
@@ -532,7 +533,7 @@ footer .credit { font-size: 13px; }
   <section id="precios" class="sec">
     <div data-r>
       <p class="kick">Precios</p>
-      <h2>Probalo 14 días gratis. Sin tarjeta.</h2>
+      <h2>Cuando abramos: 14 días gratis, sin tarjeta.</h2>
       <p class="lede">Después elegís el plan. Precios por mes, en pesos, sin contrato.</p>
     </div>
     <div class="plans" data-r>
@@ -546,7 +547,7 @@ footer .credit { font-size: 13px; }
           <li>Dictado por voz</li>
           <li>100 SMS por mes</li>
         </ul>
-        <div class="go"><a class="btn" href="#contacto">Quiero probarlo</a></div>
+        <div class="go"><a class="btn" href="#contacto">Anotarme</a></div>
       </div>
       <div class="plan">
         <div class="pn"><h3>Clínica</h3></div>
@@ -558,7 +559,7 @@ footer .credit { font-size: 13px; }
           <li>Dictado por voz</li>
           <li>300 SMS por mes</li>
         </ul>
-        <div class="go"><a class="btn" href="#contacto">Hablar con nosotros</a></div>
+        <div class="go"><a class="btn" href="#contacto">Anotarme</a></div>
       </div>
       <div class="plan">
         <div class="pn"><h3>Adicionales</h3></div>
@@ -573,6 +574,7 @@ footer .credit { font-size: 13px; }
     <p class="note">Los cobros online por Mercado Pago no tienen comisión de Rootia.</p>
 
     <div class="faq" data-r>
+      <details><summary>¿Cuándo puedo empezar a usarlo?<span>+</span></summary><p>Estamos terminando los últimos detalles. Si te anotás en la lista de espera, te escribimos por WhatsApp apenas abramos.</p></details>
       <details><summary>¿Tengo que instalar algo?<span>+</span></summary><p>No. Rootia funciona en el navegador de la PC, la notebook o la tablet del consultorio.</p></details>
       <details><summary>Ya uso otro sistema. ¿Puedo traer mis pacientes?<span>+</span></summary><p>Sí. Subís el Excel o CSV de tu sistema anterior y ves qué pasa con cada paciente antes de cargarlo: datos personales, contacto y cobertura.</p></details>
       <details><summary>¿Qué pasa cuando terminan los 14 días?<span>+</span></summary><p>Elegís un plan para seguir. Si no lo hacés, tus pacientes, turnos e historias clínicas quedan guardados hasta que vuelvas.</p></details>
@@ -584,19 +586,20 @@ footer .credit { font-size: 13px; }
   <!-- ============ CONTACTO ============ -->
   <section id="contacto" class="sec">
     <div data-r>
-      <p class="kick">Contacto</p>
-      <h2>Pedí una demo.</h2>
-      <p class="lede">Dejanos tus datos y te escribimos por WhatsApp para mostrarte Rootia con tu consultorio.</p>
+      <p class="kick">Lista de espera</p>
+      <h2>Anotate y te avisamos cuando abra.</h2>
+      <p class="lede">Rootia todavía no abrió. Dejanos tus datos y te escribimos por WhatsApp apenas esté listo para tu consultorio.</p>
     </div>
     <form class="form" id="join" novalidate data-r>
       <div class="field"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" placeholder="Dra. Laura Méndez" required></div>
       <div class="field"><label for="f-consultorio">Consultorio</label><input id="f-consultorio" name="consultorio" autocomplete="organization" placeholder="Consultorio Méndez" required></div>
       <div class="field full"><label for="f-wa">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+54 9 341 000 0000" required></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Sitio web</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
       <div class="send">
-        <button class="btn teal" type="submit">Pedir demo</button>
-        <p class="fine">Te escribimos una sola vez para coordinar.</p>
+        <button class="btn teal" type="submit" id="send">Anotarme</button>
+        <p class="fine">Te escribimos una sola vez, cuando abramos.</p>
       </div>
-      <p class="okmsg" id="ok" hidden></p>
+      <p class="okmsg" id="ok" role="status" hidden></p>
     </form>
   </section>
 </main>
@@ -614,7 +617,7 @@ footer .credit { font-size: 13px; }
     <p class="credit">Foto: SHVETS production, vía Pexels.</p>
   </div>
   <nav class="foot-nav" aria-label="Pie">
-    <a href="#dictado">Dictado por voz</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a><a href="https://app.rootia.com.ar/">Ingresar</a>
+    <a href="#dictado">Dictado por voz</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#equipo">Equipo</a><a href="#contacto">Lista de espera</a>
   </nav>
 </footer>
 
@@ -746,14 +749,28 @@ footer .credit { font-size: 13px; }
   }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('[data-r]').forEach(n => reveal.observe(n));
 
-  /* ---------- Formulario (vista previa: todavía no está conectado) ---------- */
-  const form = document.getElementById('join'), ok = document.getElementById('ok');
-  form.addEventListener('submit', e => {
+  /* ---------- Lista de espera: se guarda en sales-hub (no es un lead, nadie le escribe solo) ---------- */
+  const API = 'https://api.sales.efcloud.tech/api/public/waitlist';
+  const form = document.getElementById('join'), ok = document.getElementById('ok'), send = document.getElementById('send');
+  const say = (t) => { ok.hidden = false; ok.textContent = t; };
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const missing = [...form.querySelectorAll('[required]')].filter(i => !i.value.trim());
-    ok.hidden = false;
-    if (missing.length) { ok.textContent = 'Falta completar: ' + missing.map(i => i.previousElementSibling.textContent.toLowerCase()).join(', ') + '.'; missing[0].focus(); return; }
-    ok.textContent = 'Vista previa: el formulario todavía no está conectado, así que no se envió nada.';
+    if (missing.length) { say('Falta completar: ' + missing.map(i => i.previousElementSibling.textContent.toLowerCase()).join(', ') + '.'); missing[0].focus(); return; }
+    const v = (n) => form.elements[n].value.trim();
+    send.disabled = true; say('Enviando…');
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productKey: 'rootia', name: v('nombre'), business: v('consultorio'), phone: v('whatsapp'), website: v('website'), page: (location.pathname + location.search).slice(0, 200) })
+      });
+      if (res.ok) { form.reset(); say('Listo, quedaste en la lista de espera. Te escribimos por WhatsApp apenas abramos.'); return; }
+      const data = await res.json().catch(() => null);
+      say(res.status === 429 ? 'Recibimos varios envíos seguidos desde tu conexión. Probá de nuevo en unos minutos.' : (data && data.error) || 'No pudimos anotarte. Probá de nuevo en un rato.');
+    } catch {
+      say('No pudimos anotarte: revisá tu conexión y probá de nuevo.');
+    } finally { send.disabled = false; }
   });
 })();
 </script>
